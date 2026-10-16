@@ -1,0 +1,838 @@
+<meta charset="utf-8">
+<title>No. 1 African Choice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: announcement bar, header with pill search and icons, warm hero with product slideshow, three department tiles, trust strip, category circles, featured grid, three promo banners, full catalogue, footer. */
+:root{
+  color-scheme:light; --bg:#F9F6EF; --tint:#F1EBDD; --surface:#FFFFFF; --fg:#1E211B; --muted:#646A5E; --line:#E7E0D1;
+  --brand:#1F4A2E; --brand-fg:#FFFFFF; --cta:#1F4A2E; --cta-fg:#FFFFFF; --price:#1F4A2E; --photo:#FFFFFF;
+  --font-display:"Playfair Display",Georgia,"Times New Roman",serif;
+  --font-body:"Figtree","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--font-body)}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance;letter-spacing:-.005em;font-weight:700}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--cta);outline-offset:3px}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:20px}
+section{padding-block:56px}
+#categories{padding-top:36px}
+.eyebrow{font:700 .72rem/1 var(--font-body);letter-spacing:.2em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:99px;font:700 .95rem/1 var(--font-body);text-decoration:none;background:var(--cta);color:var(--cta-fg);border:2px solid var(--cta);cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+
+.btn.sm{padding:10px 18px;font-size:.82rem}
+.btn.white{background:#fff;color:#1E211B;border-color:#fff}
+.sechead{display:flex;justify-content:space-between;align-items:end;gap:10px 20px;flex-wrap:wrap;margin-bottom:26px}
+.sechead h2{font-size:clamp(1.7rem,3.4vw,2.3rem)}
+.sechead p{color:var(--muted);margin-top:6px}
+.sechead a.all{font:700 .85rem var(--font-body);text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+
+/* announcement */
+.ann{background:var(--brand);color:var(--brand-fg);font:600 .74rem/1 var(--font-body);letter-spacing:.08em;text-transform:uppercase}
+.ann .wrap{display:flex;justify-content:center;gap:8px 40px;flex-wrap:wrap;padding-block:10px;text-align:center}
+
+/* header */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-block:10px}
+.logo{height:46px;width:auto;border-radius:3px}
+nav{display:flex;gap:4px 26px;flex-wrap:wrap}
+nav a{padding:8px 0;text-decoration:none;font:600 .9rem/1 var(--font-body);border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--fg)}
+.search{margin-left:auto;flex:0 1 330px;min-width:0;position:relative}
+.search input{width:100%;min-width:0;padding:12px 16px 12px 42px;border:1px solid var(--line);border-radius:99px;background:var(--tint);color:var(--fg);font:500 .88rem var(--font-body)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round}
+.icons{display:flex;gap:2px}
+.icons a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:var(--fg)}
+.icons a:hover,.icons button:hover{background:var(--tint)}
+.icons button{display:none;place-items:center;width:42px;height:42px;border-radius:50%;border:0;background:none;color:var(--fg);cursor:pointer}
+.icons svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* hero: full-width photo banner; text sits in the open space on the left */
+.hero{--ph:clamp(220px,50vw,560px);--fg:#1E211B;--muted:#5C6256;--brand:#1F4A2E;--price:#1F4A2E;--line:#E0D5BF;color:var(--fg);overflow:hidden;position:relative;
+  background:#DCEBDD}
+.hslide{position:absolute;inset:0;background-repeat:no-repeat;background-position:center 68%;background-size:cover;opacity:0;transform:scale(1);transition:opacity 1.2s ease,transform 30s ease-out}
+.hslide.on{opacity:1;transform:scale(1.06)}
+.hero .wrap{position:relative;z-index:1}
+.hdots{position:absolute;left:0;right:0;bottom:84px;display:flex;justify-content:center;gap:8px;z-index:2}
+.hdots button{width:10px;height:10px;padding:0;border-radius:99px;border:0;background:rgba(31,74,46,.3);cursor:pointer;transition:width .3s,background .3s}
+.hdots button[aria-current="true"]{width:30px;background:#1F4A2E}
+.hero .wrap{display:grid;grid-template-columns:1fr;align-items:center;padding-block:56px 128px;min-height:clamp(560px,43vw,760px)}
+.hero .wrap>div{max-width:560px}
+.hero .eyebrow{color:#1F4A2E;letter-spacing:.28em}
+.hero h1{font-size:clamp(2.6rem,5.4vw,4.6rem);line-height:1.04;margin-block:18px 18px;font-weight:800}
+.hero p{max-width:46ch;font-size:1.08rem;color:#2F3329}
+.hero .btn{margin-top:26px}
+.script{position:absolute;right:max(20px,calc((100vw - 1200px)/2 + 20px));top:22px;font:700 1.9rem/1.05 "Caveat","Segoe Script",cursive;color:#3A3F33;transform:rotate(-6deg);text-align:left;z-index:1}
+/* department tiles: frosted glass cards over a colour bed */
+.glassbed{position:relative;overflow:hidden;border-radius:24px;padding:24px;background:radial-gradient(circle 300px at 10% 25%,#1F4A2E 0,rgba(31,74,46,0) 100%),radial-gradient(circle 320px at 52% 100%,#B4532D 0,rgba(180,83,45,0) 100%),radial-gradient(circle 300px at 92% 30%,#1F4A2E 0,rgba(31,74,46,0) 100%),#EFE6D3}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tile{--fg:#1E211B;color:var(--fg);position:relative;overflow:hidden;border-radius:18px;min-height:260px;padding:28px 46% 28px 28px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.75);box-shadow:0 14px 34px rgba(31,74,46,.18),inset 0 1px 0 rgba(255,255,255,.9)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.tile{background:rgba(255,255,255,.9)}}
+.tile h3{font-size:2.2rem;position:relative;z-index:1}
+.tile p{color:#3F4439;position:relative;z-index:1}
+.tile .btn{margin-top:auto;position:relative;z-index:1}
+.shots{position:absolute;right:12px;top:18px;bottom:18px;display:flex;align-items:center;justify-content:flex-end;width:46%}
+.shots img{width:34%;aspect-ratio:1/1.15;object-fit:contain;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);border-radius:12px;box-shadow:0 8px 18px rgba(31,74,46,.18);margin-left:-9%;padding:4px}
+.shots img:nth-child(2){transform:translateY(-12px) scale(1.12);z-index:1}
+
+/* trust strip */
+.trust{margin-top:-64px;padding-block:0 8px;position:relative;z-index:3}
+.trust ul{list-style:none;margin:0;padding:20px 10px;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.42);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.75);border-radius:18px;box-shadow:0 12px 32px rgba(31,74,46,.14),inset 0 1px 0 rgba(255,255,255,.9)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.trust ul{background:rgba(255,255,255,.88)}}
+.trust li{display:flex;gap:14px;align-items:flex-start;padding-inline:20px;border-left:1px solid rgba(255,255,255,.7)}
+.trust li:first-child{border-left:0}
+.trust svg{width:32px;height:32px;flex:none;fill:none;stroke:var(--brand);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.trust b{display:block;font-size:.9rem}
+.trust span{font-size:.82rem;color:var(--muted);line-height:1.45;display:block}
+
+/* category circles */
+.catgroup+.catgroup{margin-top:30px}
+.catgroup h3{font:700 .85rem/1 var(--font-body);letter-spacing:.16em;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:16px}
+.catgroup h3::before,.catgroup h3::after{content:"";flex:1;max-width:160px;height:1px;background:var(--line)}
+.cats{display:flex;justify-content:center;gap:22px 30px;flex-wrap:wrap}
+.cat{display:flex;flex-direction:column;align-items:center;gap:12px;background:none;border:0;cursor:pointer;color:var(--fg);text-decoration:none;width:104px;font:600 .82rem/1.3 var(--font-body);text-align:center}
+.cat .ring{width:92px;height:92px;border-radius:50%;background:var(--photo);border:1.5px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.cat .ring img{width:76%;height:76%;object-fit:contain}
+.cat .ring svg{width:38px;height:38px;fill:none;stroke:var(--brand);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cat.ext .ring{background:#F4EEE3;border-color:#E7E0D1}
+.cat .ring svg.il{width:80%;height:80%;stroke:none;stroke-width:0}
+.cat:hover .ring{border-color:var(--brand)}
+
+/* product cards */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.card .pic{aspect-ratio:1/1;background:var(--photo);display:grid;place-items:center;text-decoration:none}
+.card .pic img{width:88%;height:88%;object-fit:contain}
+.card .txt{padding:12px 14px 14px;display:flex;flex-direction:column;gap:3px;flex:1}
+.card h3{font:600 .9rem/1.35 var(--font-body);letter-spacing:0;text-wrap:pretty}
+.card .sub{font:500 .78rem/1.2 var(--font-body);color:var(--muted)}
+.card .row{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card .price{font:700 1.02rem/1 var(--font-body);color:var(--price)}
+.card .price s{font-weight:500;font-size:.8rem;color:var(--muted);margin-left:6px}
+.card .price small{font:600 .72rem var(--font-body);color:var(--muted);margin-right:4px}
+.card .cart{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--brand);color:var(--brand-fg);flex:none}
+.card .cart:hover{filter:brightness(1.15)}
+.card .cart svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.badge{position:absolute;left:10px;top:10px;background:var(--brand);color:var(--brand-fg);font:700 .66rem/1 var(--font-body);padding:6px 9px;border-radius:99px;letter-spacing:.04em}
+.badge.out{background:var(--fg);color:var(--bg)}
+.card.out .pic img{opacity:.4}
+
+/* promo banners: frosted glass cards over soft colour */
+.promos{position:relative;overflow:hidden;padding-block:56px;background:radial-gradient(circle 360px at 12% 35%,#1F4A2E 0,rgba(31,74,46,0) 100%),radial-gradient(circle 380px at 50% 95%,#B4532D 0,rgba(180,83,45,0) 100%),radial-gradient(circle 360px at 88% 30%,#1F4A2E 0,rgba(31,74,46,0) 100%),var(--bg)}
+.promos .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.promo{position:relative;overflow:hidden;border-radius:20px;min-height:210px;padding:26px calc(34% + 30px) 26px 26px;color:var(--fg);display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.75);box-shadow:0 14px 34px rgba(31,74,46,.18),inset 0 1px 0 rgba(255,255,255,.9)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.promo{background:rgba(255,255,255,.9)}}
+.promo .eyebrow{color:var(--brand);position:relative}
+.promo h3{font-size:1.7rem;position:relative}
+.promo p{font-size:.9rem;color:#3F4439;position:relative}
+.promo .btn{margin-top:auto;position:relative}
+.promo .pimg{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:34%;aspect-ratio:1/1;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.85);border-radius:14px;display:grid;place-items:center;overflow:hidden;box-shadow:0 10px 24px rgba(31,74,46,.18)}
+.promo .pimg img{width:90%;height:90%;object-fit:contain;mix-blend-mode:multiply}
+
+/* catalogue */
+.catalogue{background:var(--tint)}
+.tools{display:flex;flex-direction:column;gap:12px;margin-bottom:24px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{font:600 .84rem var(--font-body);padding:9px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--brand);color:var(--brand-fg);border-color:var(--brand)}
+.chip.sub{font-size:.8rem;padding:7px 13px}
+.status{color:var(--muted);font-size:.88rem}
+.more{margin-top:28px;text-align:center}
+.empty{padding:40px 0;color:var(--muted);text-align:center;grid-column:1/-1}
+
+/* visit us + map */
+.visithead{text-align:center;padding-block:56px 26px}
+.visithead h2{font-size:clamp(2rem,4.4vw,3rem)}
+.visithead p{color:var(--muted);margin-top:8px}
+.mapwrap{position:relative;height:420px;background:#EDE6D6;overflow:hidden;border-block:1px solid var(--line)}
+.mapwrap svg{position:absolute;inset:0;width:100%;height:100%}
+.mapcard{position:absolute;left:max(20px,calc((100vw - 1200px)/2 + 20px));top:50%;transform:translateY(-50%);background:var(--surface);border-radius:14px;padding:22px;width:min(320px,calc(100% - 40px));box-shadow:0 12px 30px rgba(0,0,0,.15);display:grid;gap:10px}
+.mapcard h3{font-size:1.3rem}
+.mapcard p{font-size:.9rem;color:var(--muted)}
+.mapcard .btn{justify-self:start;margin-top:4px}
+
+/* cart badge, toast, product dialog */
+.icons a{position:relative}
+.cartcount{position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--cta);color:var(--cta-fg);font:700 .68rem/18px var(--font-body);text-align:center}
+.cartcount[hidden]{display:none}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--fg);color:var(--bg);padding:12px 20px;border-radius:99px;font:600 .9rem var(--font-body);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:30;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:rgba(20,25,18,.55);z-index:20;display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mbox{background:var(--bg);border-radius:16px;max-width:760px;width:100%;max-height:calc(100% - 8px);overflow:auto;display:grid;grid-template-columns:1fr 1fr;position:relative}
+.mbox .mpic{background:var(--photo);display:grid;place-items:center;padding:20px;min-height:280px;border-radius:16px 0 0 16px}
+.mbox .mpic img{width:100%;max-height:360px;object-fit:contain}
+.mbox .minfo{padding:30px 26px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;min-width:0}
+.mbox .msub{font:700 .72rem/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.mbox h3{font-size:1.5rem;line-height:1.2}
+.mbox .mprice{font:700 1.4rem/1 var(--font-body);color:var(--price)}
+.mbox .mprice s{font:500 .95rem var(--font-body);color:var(--muted);margin-left:8px}
+.mbox .mnote{font-size:.85rem;color:var(--muted)}
+.mbox .mclose{position:absolute;right:10px;top:10px;width:38px;height:38px;border-radius:50%;border:0;background:var(--surface);color:var(--fg);font-size:1.3rem;cursor:pointer;z-index:1}
+@media (min-width:641px) and (max-width:1000px){#bestgrid{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:640px){
+  .cats{gap:18px 10px}
+  .cat{width:96px}
+  .cat .ring{width:84px;height:84px}
+  .glassbed{padding:14px}
+  .tile{padding-right:44%}
+  .trust{margin-top:-28px}
+  .hdots{bottom:44px}.mbox{grid-template-columns:1fr}.mbox .mpic{border-radius:16px 16px 0 0;min-height:220px}}
+
+/* inner pages */
+.pagehead{background:var(--tint);border-bottom:1px solid var(--line);padding-block:44px 40px;text-align:center}
+.pagehead h1{font-size:clamp(2.2rem,5vw,3.4rem)}
+.pagehead p{color:var(--muted);margin-top:8px}
+.crumb{font:600 .8rem var(--font-body);color:var(--muted);display:block;margin-bottom:10px}
+.crumb b{color:var(--fg)}
+#page-shop .catalogue{background:var(--bg)}
+.aboutgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:start}
+.prose p{margin-bottom:18px;font-size:1.05rem;line-height:1.7;max-width:62ch}
+.prose .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.roles{background:var(--tint);border-radius:14px;padding:26px}
+.roles h3{font-size:1.4rem;margin-bottom:12px}
+.roles ul{list-style:none;margin:0;padding:0}
+.roles li{padding:14px 0;border-top:1px solid var(--line);display:grid;gap:2px}
+.roles li span{color:var(--muted);font-size:.9rem}
+.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.minis a{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;text-decoration:none;display:grid;gap:6px}
+.minis a:hover{border-color:var(--brand)}
+.minis h3{font-size:1.5rem}
+.minis p{color:var(--muted);font-size:.92rem}
+.contactgrid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.infocards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.info{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+.info h3{font:700 .74rem/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.info p{overflow-wrap:anywhere}
+.cform{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px;display:grid;gap:14px;min-width:0}
+.cform h3{font-size:1.4rem}
+.cform label{font:600 .85rem var(--font-body);display:grid;gap:6px}
+.cform input,.cform select,.cform textarea{padding:12px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:500 .95rem var(--font-body);min-width:0;width:100%}
+.cform .btn{justify-self:start}
+@media (max-width:900px){.aboutgrid,.contactgrid{grid-template-columns:1fr}.minis{grid-template-columns:1fr}}
+@media (max-width:560px){.infocards{grid-template-columns:1fr}}
+
+/* motion */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.hero .wrap>div>*{animation:rise .7s ease both}
+.hero .wrap>div>:nth-child(2){animation-delay:.1s}
+.hero .wrap>div>:nth-child(3){animation-delay:.2s}
+.hero .wrap>div>:nth-child(4){animation-delay:.3s}
+.hero .wrap>div>:nth-child(5){animation-delay:.4s}
+.script{animation:rise .9s ease .5s both}
+.page-in{animation:rise .45s ease both}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+.card{transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(30,33,27,.12)}
+.card .pic img{transition:transform .35s}
+.card:hover .pic img{transform:scale(1.05)}
+.btn{transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-2px)}
+.tile,.promo,.minis a{transition:transform .3s,border-color .3s}
+.tile:hover,.promo:hover,.minis a:hover{transform:translateY(-4px)}
+.tile .shots img{transition:transform .4s}
+.tile:hover .shots img{transform:translateY(-6px) scale(1.03)}
+.cat .ring{transition:transform .25s,border-color .25s}
+.cat:hover .ring{transform:scale(1.07)}
+.cartcount.pop{animation:pop .35s ease}
+.chip{transition:background .2s,color .2s,border-color .2s}
+
+/* footer */
+footer{padding-block:48px 24px;background:var(--tint);color:var(--fg);border-top:1px solid var(--line)}
+.fcols{display:grid;grid-template-columns:1.3fr .8fr 1fr 1.2fr 1.2fr;gap:30px}
+footer h4{margin:0 0 14px;font:700 .74rem/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.88rem}
+footer a{text-decoration:none;opacity:.85}
+footer a:hover{opacity:1;text-decoration:underline}
+footer address{font-style:normal;font-size:.88rem;opacity:.9;display:grid;gap:8px;overflow-wrap:anywhere}
+footer .blurb{opacity:.85;font-size:.88rem;margin-top:14px;max-width:26ch}
+.nl{display:grid;gap:10px}
+.nl input{min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:99px;background:#fff;color:#1E211B;font:500 .9rem var(--font-body)}
+.nl .btn{justify-content:center;padding-block:12px}
+.nl p{font-size:.8rem;opacity:.85}
+.copyright{text-align:center;opacity:.8;font-size:.8rem;margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+
+@media (max-width:1000px){
+  .script{display:none}
+  .hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(226,238,228,.96) 0%,rgba(226,238,228,.9) 50%,rgba(226,238,228,0) 80%)}
+  .hero .wrap{min-height:0;padding-bottom:calc(min(70vw,420px) + 40px)}
+  .hslide{background-position:72% bottom}
+  .tiles,.promos .row3{grid-template-columns:1fr}
+  .tile{min-height:220px}
+  .trust ul{grid-template-columns:1fr 1fr;gap:20px 0}
+  .trust li:nth-child(3){border-left:0}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .fcols{grid-template-columns:1fr 1fr}
+  nav{display:none;order:10;flex:1 1 100%;flex-direction:column;flex-wrap:nowrap;gap:0;padding:2px 0 8px;border-top:1px solid var(--line)}
+  .bar.menuopen nav{display:flex}
+  nav a{padding:13px 4px;font-size:1rem;border-bottom:1px solid var(--line)}
+  .icons .menubtn{display:grid}
+  .search{flex:1 1 200px}
+}
+@media (max-width:700px){
+  .mapwrap{height:auto;display:flex;flex-direction:column}
+  .mapwrap svg{position:relative;height:260px}
+  .mapcard{position:static;transform:none;width:auto;margin:-36px 16px 16px;z-index:1}
+}
+@media (max-width:640px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .trust ul{grid-template-columns:1fr}
+  .trust li{border-left:0;padding-block:2px}
+  .fcols{grid-template-columns:1fr}
+  section{padding-block:40px}
+  .hero .wrap{padding-top:34px}
+  .bar .wrap{flex-wrap:wrap}
+  .search{display:none;order:9;flex:1 1 100%}
+  .bar.searching .search{display:block}
+  .icons .searchbtn{display:grid}
+  .bar .wrap{gap:8px 12px;padding-block:8px}
+  .ann{font-size:.64rem;letter-spacing:.04em}
+  .ann .wrap{padding-block:8px;line-height:1.35}
+  .ann .wrap span:nth-child(2){display:none}
+  .icons{margin-left:auto}
+  .logo{height:40px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+
+<div class="ann"><div class="wrap">
+  <span>Delivery across Australia, charges shown at checkout</span>
+  <span>Open Monday to Saturday, 10am to 6:30pm</span>
+</div></div>
+
+<header class="bar">
+  <div class="wrap">
+    <a href="#home" data-route="home" aria-label="No. 1 African Choice home"><img class="logo" src="__LOGO__" alt="No1 African Choice" width="114" height="46"></a>
+    <nav aria-label="Main">
+      <a href="#home" data-route="home" aria-current="page">Home</a>
+      <a href="#shop" data-route="shop">Shop</a>
+      <a href="#food" data-route="food">Food</a>
+      <a href="#fashion" data-route="fashion">Fashion</a>
+      <a href="#beauty" data-route="beauty">Beauty</a>
+      <a href="#about" data-route="about">About</a>
+      <a href="#contact" data-route="contact">Contact</a>
+    </nav>
+    <form class="search" id="topsearch" role="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q-top" type="search" placeholder="Search for products or brands" aria-label="Search products">
+    </form>
+    <div class="icons">
+      <button type="button" class="searchbtn" id="searchbtn" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+      <a href="#" data-soon="Customer accounts will work when the site goes live." aria-label="My account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a>
+      <a href="#" id="cartlink" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span class="cartcount" id="cartcount" hidden>0</span></a>
+      <button type="button" class="menubtn" id="menubtn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<div id="page-home">
+  <div class="hero" id="hero">
+    <div class="hslide on" style="background-image:url(__HERO__)"></div>
+    <div class="hslide" style="background-image:url(__HERO2__)"></div>
+    <div class="hdots" id="hdots" role="group" aria-label="Banner pictures"></div>
+    <div class="script" aria-hidden="true">Good food,<br>good style,<br>good days.</div>
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">African store in Bankstown, NSW</span>
+        <h1>African Food, Fashion and Beauty</h1>
+        <p>Pantry staples, tailored menswear and hair and body care from across Africa. Shop in store, or order online and have it delivered across Australia.</p>
+        <a class="btn" href="#catalogue" data-dept="All">Shop now <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="trust"><div class="wrap"><ul>
+    <li><svg viewBox="0 0 32 32"><path d="M3 9h17v13H3z"/><path d="M20 13h6l3 4v5h-9"/><circle cx="9" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/></svg><div><b>Australia-wide delivery</b><span>Cost and time show at checkout.</span></div></li>
+    <li><svg viewBox="0 0 32 32"><path d="M4 14l12-9 12 9v13H4V14z"/><path d="M13 27v-8h6v8"/></svg><div><b>Visit the store</b><span>Shop 1, 12 Restwell St, Bankstown.</span></div></li>
+    <li><svg viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="18" rx="3"/><path d="M3 13h26M8 20h6"/></svg><div><b>Secure card payments</b><span>We accept credit cards.</span></div></li>
+    <li><svg viewBox="0 0 32 32"><path d="M4 11l12-6 12 6-12 6-12-6z"/><path d="M4 17l12 6 12-6M4 23l12 6 12-6"/></svg><div><b>Retail and wholesale</b><span>Bulk buyers can send an enquiry.</span></div></li>
+  </ul></div></div>
+
+  <section style="padding-bottom:0">
+    <div class="wrap">
+      <div class="sechead">
+        <div><h2>Shop by Category</h2><p>Everything you love for a more beautiful life, in one place.</p></div>
+        <a class="all" href="#categories">View all categories &rarr;</a>
+      </div>
+      <div class="glassbed"><div class="tiles" id="tiles"></div></div>
+    </div>
+  </section>
+
+  
+  <section id="categories">
+    <div class="wrap">
+      <div class="sechead" style="justify-content:center;text-align:center"><div><h2>Browse Every Category</h2><p>Tap a category to see its products.</p></div></div>
+      <div id="cats"></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sechead">
+        <div><h2>Featured Collections</h2><p>Popular picks from our food, fashion and beauty shelves.</p></div>
+        <a class="all" href="#catalogue" data-dept="All">View all products &rarr;</a>
+      </div>
+      <div class="grid" id="bestgrid"></div>
+    </div>
+  </section>
+
+  <div class="promos"><div class="wrap"><div class="row3" id="promos"></div></div></div>
+
+</div>
+
+<div id="page-shop" hidden>
+  <div class="pagehead"><div class="wrap">
+    <span class="crumb">Home / <b id="crumb">Shop</b></span>
+    <h1 id="shop-title">Shop</h1>
+    <p id="shop-sub"></p>
+  </div></div>
+  <section class="catalogue" id="catalogue">
+    <div class="wrap">
+            <div class="tools">
+        <div class="chips" id="dchips" role="group" aria-label="Department"></div>
+        <div class="chips" id="schips" role="group" aria-label="Category"></div>
+        <div class="status" id="status" aria-live="polite"></div>
+      </div>
+      <div class="grid" id="list"></div>
+      <div class="more"><button class="btn line" id="more" type="button">Show more</button></div>
+    </div>
+  </section>
+</div>
+
+<div id="page-about" hidden>
+  <div class="pagehead"><div class="wrap">
+    <span class="crumb">Home / <b>About us</b></span>
+    <h1>About Us</h1>
+    <p>Your first choice for African food, fashion and beauty.</p>
+  </div></div>
+  <section><div class="wrap">
+    <div class="aboutgrid">
+      <div class="prose">
+        <p>Welcome to No1 African Choice, where we specialise as a leading retailer, importer, wholesaler, and manufacturer of African food, food ingredients, and spices. Our dedication to excellence is reflected in our meticulous selection process, ensuring that only the highest quality products make it to your table. Whether you're looking to indulge in authentic African cuisine or seeking premium ingredients to elevate your dishes, we are your ultimate source.</p>
+        <p>At No1 African Choice, we take pride in being your first choice not only for African food but also for fashion and beauty essentials. Our diverse range of offerings caters to every aspect of your lifestyle, providing you with unparalleled variety and quality in every purchase.</p>
+        <p>Experience the essence of Africa with No1 African Choice, where our commitment to excellence and customer satisfaction is second to none. Join us on a journey of flavour, culture, and elegance, and discover why we are the preferred destination for all your African food, fashion, and beauty needs.</p>
+        <div class="cta">
+          <a class="btn" href="#shop" data-route="shop">Shop now <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn" href="#contact" data-route="contact">Contact us</a>
+        </div>
+      </div>
+      <aside class="roles">
+        <h3>What we do</h3>
+        <ul>
+          <li><b>Retailer</b><span>Food, fashion and beauty essentials, in store and online.</span></li>
+          <li><b>Importer</b><span>African food, food ingredients and spices.</span></li>
+          <li><b>Wholesaler</b><span>Supply for retail and trade customers.</span></li>
+          <li><b>Manufacturer</b><span>Food ingredients and spices.</span></li>
+        </ul>
+      </aside>
+    </div>
+    <div class="minis">
+      <a href="#food" data-route="food"><h3>Food</h3><p>African food, ingredients and spices.</p></a>
+      <a href="#fashion" data-route="fashion"><h3>Fashion</h3><p>Tailored menswear and more.</p></a>
+      <a href="#beauty" data-route="beauty"><h3>Beauty</h3><p>Hair care and body care.</p></a>
+    </div>
+  </div></section>
+</div>
+
+<div id="page-contact" hidden>
+  <div class="pagehead"><div class="wrap">
+    <span class="crumb">Home / <b>Contact</b></span>
+    <h1>Contact Us</h1>
+    <p>Visit the store, call us or send a message.</p>
+  </div></div>
+  <section><div class="wrap contactgrid">
+    <div class="infocards">
+      <div class="info"><h3>Address</h3><p>Shop 1, 12 Restwell Street<br>Bankstown NSW 2200</p></div>
+      <div class="info"><h3>Hours</h3><p>Monday to Saturday<br>10am to 6:30pm<br>Sundays closed</p></div>
+      <div class="info"><h3>Phone</h3><p>Landline: 02 8747 4142<br>Mobile: 0409 909 891</p></div>
+      <div class="info"><h3>Email</h3><p>hello@no1africanchoice.com.au</p></div>
+    </div>
+    <form class="cform" id="cform">
+      <h3>Send us a message</h3>
+      <label for="c-name">Your name<input id="c-name" type="text" required></label>
+      <label for="c-email">Email<input id="c-email" type="email" required></label>
+      <label for="c-topic">What is it about?<select id="c-topic"><option>Retail enquiry</option><option>Wholesale enquiry</option><option>Delivery</option><option>Something else</option></select></label>
+      <label for="c-msg">Message<textarea id="c-msg" rows="4" required></textarea></label>
+      <button class="btn" type="submit">Send message</button>
+    </form>
+  </div></section>
+</div>
+</main>
+
+<section class="visit" id="map" style="padding:0">
+  <div class="visithead"><div class="wrap"><h2>Visit Us Today</h2><p>Shop 1, 12 Restwell Street, Bankstown NSW 2200</p></div></div>
+  <div class="mapwrap">
+    <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sketch map of Bankstown showing the store on Restwell Street">
+      <rect width="1200" height="420" fill="#EDE6D6"/>
+      <g fill="#D8E2CB"><rect x="70" y="40" width="190" height="95" rx="10"/><rect x="900" y="270" width="230" height="110" rx="10"/><rect x="980" y="28" width="160" height="82" rx="10"/><rect x="330" y="300" width="150" height="90" rx="10"/></g>
+      <g fill="none" stroke="#FFFFFF" stroke-linecap="round">
+        <path stroke-width="4" d="M0 70H1200M0 165H1200M0 255H1200M0 360H1200M270 0V420M440 0V420M640 0V420M850 0V420M1050 0V420"/>
+        <path stroke-width="9" d="M0 120H1200M0 210H1200M0 305H1200M180 0V420M360 0V420M540 0V420M940 0V420"/>
+      </g>
+      <path d="M720 0L790 420" stroke="#E4C9AE" stroke-width="18" fill="none"/>
+      <g font-family="Figtree,Arial,sans-serif" font-size="15" fill="#6B6657" font-weight="600">
+        <text x="560" y="104" font-size="19" font-weight="700">Bankstown</text>
+        <text x="860" y="200">Restwell St</text>
+        <text x="200" y="296">Chapel Rd</text>
+        <text x="1010" y="155">Rickard Rd</text>
+      </g>
+      <g transform="translate(640 210)">
+        <path d="M0 0C-10-14-22-26-22-40A22 22 0 0 1 22-40C22-26 10-14 0 0Z" fill="#B4532D"/>
+        <circle cx="0" cy="-40" r="8" fill="#FFFFFF"/>
+      </g>
+      <text x="672" y="178" font-family="Figtree,Arial,sans-serif" font-size="17" font-weight="700" fill="#1F4A2E">No. 1 African Choice</text>
+    </svg>
+    <div class="mapcard">
+      <h3>Find the store</h3>
+      <p>Shop 1, 12 Restwell Street<br>Bankstown NSW 2200</p>
+      <p>Mon to Sat, 10am to 6:30pm<br>Sundays closed</p>
+      <a class="btn sm" href="https://www.google.com/maps/search/?api=1&amp;query=Shop+1%2C+12+Restwell+Street%2C+Bankstown+NSW+2200" target="_blank" rel="noopener">Open in Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<footer id="visit">
+  <div class="wrap">
+    <div class="fcols">
+      <div>
+        <img class="logo" id="flogo" alt="No1 African Choice" width="114" height="46">
+        <p class="blurb">African food, fashion and beauty in Bankstown, NSW.</p>
+      </div>
+      <div><h4>Quick links</h4><ul>
+        <li><a href="#home" data-route="home">Home</a></li><li><a href="#shop" data-route="shop">Shop</a></li><li><a href="#about" data-route="about">About us</a></li>
+        <li><a href="#catalogue" data-dept="Food">Food</a></li>
+        <li><a href="#catalogue" data-dept="Beauty">Beauty</a></li>
+      </ul></div>
+      <div><h4>Customer care</h4><ul>
+        <li><a href="#contact" data-route="contact">Customer care</a></li>
+        <li><a href="#" data-soon="The terms and conditions page is added when the site goes live.">Terms and conditions</a></li>
+        <li><a href="#" data-soon="The privacy policy page is added when the site goes live.">Privacy policy</a></li>
+      </ul></div>
+      <div><h4>Contact</h4><address>
+        <span>Landline: 02 8747 4142</span><span>Mobile: 0409 909 891</span>
+        <span>hello@no1africanchoice.com.au</span>
+        <span>Shop 1, 12 Restwell Street, Bankstown NSW 2200</span>
+        <span>Mon to Sat 10am to 6:30pm. Sundays closed.</span>
+      </address></div>
+      <div><h4>Newsletter</h4>
+        <form class="nl" id="nl"><input id="nl-email" type="email" placeholder="Enter your email" aria-label="Email address" required><button class="btn" type="submit">Subscribe</button><p id="nl-msg">Get news about new stock and promotions.</p></form>
+      </div>
+    </div>
+    <div class="copyright">&copy; No. 1 African Choice. All rights reserved.</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="modal" hidden>
+  <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <button class="mclose" id="mclose" type="button" aria-label="Close">&times;</button>
+    <div class="mpic"><img id="m-img" alt=""></div>
+    <div class="minfo">
+      <span class="msub" id="m-sub"></span>
+      <h3 id="m-title"></h3>
+      <div class="mprice" id="m-price"></div>
+      <p class="mnote" id="m-note"></p>
+      <button class="btn" id="m-add" type="button">Add to cart</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var DATA = /*__DATA__*/[];
+var SITE = 'https://www.no1africanchoice.com.au';
+var DEPTS = ['Food','Fashion','Beauty'];
+var state = { d:'All', s:'', q:'', shown:20 };
+var CART = '<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>';
+
+function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+function money(v){ return '$'+v.toFixed(2); }
+function link(p){ return SITE + '/?s=' + encodeURIComponent(p.n) + '&post_type=product'; }
+function nice(s){ return s.replace('Mens','Men’s'); }
+function bigImg(p){ return p.b||p.t; }
+var feats = DATA.filter(function(p){return p.f});
+function featOf(d){ return feats.filter(function(p){return p.d===d}); }
+function subsOf(d){ var m={}; DATA.forEach(function(p){ if(p.d===d && p.s) m[p.s]=(m[p.s]||0)+1; }); return m; }
+function countOf(d){ return DATA.filter(function(p){return p.d===d}).length; }
+
+function card(p, big, badge){
+  var c = el('article','card'+(p.out?' out':''));
+  var pic = el('a','pic'); pic.href='#'; pic.setAttribute('aria-label','View '+p.n); pic.addEventListener('click', function(e){ e.preventDefault(); openProduct(p); });
+  var img = el('img'); img.src = big && p.b ? p.b : p.t; img.alt = p.n; img.loading='lazy'; pic.appendChild(img); c.appendChild(pic);
+  if(p.out) c.appendChild(el('span','badge out','Out of stock'));
+  else if(p.sale) c.appendChild(el('span','badge','Sale'));
+  else if(badge) c.appendChild(el('span','badge',badge));
+  var t = el('div','txt');
+  var h = el('h3',null,p.n); h.style.cursor='pointer'; h.addEventListener('click', function(){ openProduct(p); }); t.appendChild(h);
+  t.appendChild(el('span','sub', p.s ? nice(p.s) : p.d));
+  var row = el('div','row'), pr = el('div','price');
+  if(p.p!=null){
+    if(p.to){ pr.appendChild(el('small',null,'From')); pr.appendChild(document.createTextNode(money(p.p))); }
+    else if(p.sale){ pr.appendChild(document.createTextNode(money(p.sale))); pr.appendChild(el('s',null,money(p.p))); }
+    else pr.appendChild(document.createTextNode(money(p.p)));
+  }
+  row.appendChild(pr);
+  var v = el('a','cart'); v.href='#'; v.addEventListener('click', function(e){ e.preventDefault(); addToCart(p); }); v.setAttribute('aria-label','Add '+p.n+' to cart'); v.innerHTML = CART; row.appendChild(v);
+  t.appendChild(row); c.appendChild(t); return c;
+}
+
+var cartN = 0, toastT = null;
+function toast(msg){ var t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove('show'); }, 2600); }
+function addToCart(p){
+  cartN++; var c = document.getElementById('cartcount'); c.textContent = cartN; c.hidden = false; c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
+  toast('Added to cart: '+p.n);
+}
+var modal = document.getElementById('modal'), current = null, lastFocus = null;
+function openProduct(p){
+  current = p; lastFocus = document.activeElement;
+  document.getElementById('m-img').src = p.b || p.t; document.getElementById('m-img').alt = p.n;
+  document.getElementById('m-sub').textContent = p.s ? nice(p.s) : p.d;
+  document.getElementById('m-title').textContent = p.n;
+  var pr = document.getElementById('m-price'); pr.textContent = '';
+  if(p.p!=null){
+    if(p.to) pr.textContent = 'From '+money(p.p);
+    else if(p.sale){ pr.appendChild(document.createTextNode(money(p.sale))); pr.appendChild(el('s',null,money(p.p))); }
+    else pr.textContent = money(p.p);
+  }
+  document.getElementById('m-note').textContent = p.out ? 'Currently out of stock.' : (p.to ? 'Several sizes available. Choose your size at checkout.' : '');
+  var add = document.getElementById('m-add'); add.disabled = !!p.out; add.style.opacity = p.out ? .5 : 1;
+  modal.hidden = false; document.getElementById('mclose').focus();
+}
+function closeProduct(){ modal.hidden = true; if(lastFocus) lastFocus.focus(); }
+document.getElementById('mclose').addEventListener('click', closeProduct);
+modal.addEventListener('click', function(e){ if(e.target===modal) closeProduct(); });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !modal.hidden) closeProduct(); });
+document.getElementById('m-add').addEventListener('click', function(){ if(current) addToCart(current); });
+document.getElementById('cartlink').addEventListener('click', function(e){ e.preventDefault(); toast(cartN ? 'Your cart has '+cartN+' item'+(cartN>1?'s':'')+'. Checkout works when the site goes live.' : 'Your cart is empty.'); });
+document.querySelectorAll('[data-soon]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); toast(a.getAttribute('data-soon')); }); });
+document.getElementById('flogo').src = document.querySelector('.logo').src;
+
+/* hero banner: two photos, switching every 2 minutes */
+(function(){
+  var EVERY = 120000;
+  var slides = document.querySelectorAll('.hslide'), dots = document.getElementById('hdots'), hero = document.getElementById('hero');
+  var cur = 0, timer = null, btns = [];
+  slides.forEach(function(sl, n){
+    var b = el('button'); b.type='button'; b.setAttribute('aria-label','Show banner '+(n+1));
+    b.addEventListener('click', function(){ show(n); restart(); }); dots.appendChild(b); btns.push(b);
+  });
+  function show(n){
+    cur = n;
+    slides.forEach(function(sl,k){ sl.classList.toggle('on', k===n); });
+    btns.forEach(function(b,k){ if(k===n) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current'); });
+  }
+  function start(){ if(timer || slides.length<2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; timer = setInterval(function(){ show((cur+1)%slides.length); }, EVERY); }
+  function stop(){ clearInterval(timer); timer = null; }
+  function restart(){ stop(); start(); }
+  document.addEventListener('visibilitychange', function(){ if(document.hidden) stop(); else start(); });
+  show(0); start();
+})();
+
+/* department tiles with blended product photos */
+(function(){
+  var copy = {Food:'Fufu, rice, dried fish, seasonings and drinks.', Fashion:'Tailored menswear for every occasion.', Beauty:'Hair care, body cream and glow.'};
+  var box = document.getElementById('tiles');
+  DEPTS.forEach(function(d){
+    var t = el('div','tile '+d.toLowerCase());
+    t.appendChild(el('h3',null,d)); t.appendChild(el('p',null,copy[d]));
+    var a = el('a','btn sm','Shop '+d+' →'); a.href='#catalogue';
+    a.addEventListener('click', function(e){ e.preventDefault(); setFilter(d,''); scrollToCat(); });
+    t.appendChild(a);
+    var sh = el('div','shots'); var f = featOf(d);
+    (d==='Fashion' ? [f[0],f[1],f[2]] : d==='Food' ? [f[1],f[0],f[3]] : [f[1],f[0],f[2]]).forEach(function(p){ if(!p) return; var im=el('img'); im.src=bigImg(p); im.alt=''; sh.appendChild(im); });
+    t.appendChild(sh); box.appendChild(t);
+  });
+})();
+
+/* category circles: every category from the live shop, grouped by department */
+(function(){
+  var ICON = {
+    fabric:'<path d="M6 7h12v10H6z"/><path d="M6 7a3 3 0 010 10M10 7v10"/>',
+    head:'<path d="M5 14a7 7 0 0114 0v3H5z"/><path d="M9 17l-2 4M15 17l2 4"/>',
+    dress:'<path d="M9 3l3 3 3-3 1 6-2 3 4 9H7l4-9-2-3z"/>',
+    shoe:'<path d="M3 16v-4l5-1 3 3h6c2 0 4 1 4 3v2H3z"/>',
+    bag:'<path d="M5 9h14l-1 11H6z"/><path d="M9 9V7a3 3 0 016 0v2"/>',
+    acc:'<circle cx="12" cy="14" r="5"/><path d="M9 4h6l-1 5h-4z"/>',
+    make:'<path d="M9 21V11h6v10zM10 11V6l4-3v8"/>',
+    jewel:'<circle cx="12" cy="15" r="5"/><path d="M9 6l3-3 3 3-3 3z"/>'
+  };
+  var ILLUS = {"fabric":"<svg class=\"il\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect x=\"16\" y=\"10\" width=\"32\" height=\"16\" rx=\"3\" fill=\"#1F4A2E\"/><ellipse cx=\"48\" cy=\"18\" rx=\"5\" ry=\"8\" fill=\"#F4E6CC\"/><rect x=\"10\" y=\"24\" width=\"36\" height=\"28\" rx=\"3\" fill=\"#B4532D\"/><ellipse cx=\"46\" cy=\"38\" rx=\"7\" ry=\"14\" fill=\"#1F4A2E\"/><ellipse cx=\"46\" cy=\"38\" rx=\"3\" ry=\"6\" fill=\"#F4E6CC\"/><path d=\"M10 33h36M10 42h36\" stroke=\"#F4E6CC\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/></svg>","head":"<svg class=\"il\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M10 46c0-15 9-26 22-26s22 11 22 26z\" fill=\"#B4532D\"/><path d=\"M14 41c10-6 26-6 36 0M19 32c8-5 18-5 26 0\" stroke=\"#F4E6CC\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M32 21c-4-11-15-11-15-5s9 8 15 5zM32 21c4-11 15-11 15-5s-9 8-15 5z\" fill=\"#1F4A2E\"/><circle cx=\"32\" cy=\"21\" r=\"4\" fill=\"#F4E6CC\"/><rect x=\"8\" y=\"46\" width=\"48\" height=\"7\" rx=\"3.5\" fill=\"#1F4A2E\"/></svg>","dress":"<svg class=\"il\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M22 8l10 9 10-9 3 15-7 5 10 28H16l10-28-7-5z\" fill=\"#B4532D\"/><path d=\"M25 29h14\" stroke=\"#1F4A2E\" stroke-width=\"4\"/><circle cx=\"24\" cy=\"42\" r=\"2\" fill=\"#F4E6CC\"/><circle cx=\"32\" cy=\"48\" r=\"2\" fill=\"#F4E6CC\"/><circle cx=\"40\" cy=\"42\" r=\"2\" fill=\"#F4E6CC\"/><circle cx=\"32\" cy=\"38\" r=\"2\" fill=\"#F4E6CC\"/></svg>","shoe":"<svg class=\"il\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M8 40c6 0 10-4 14-12l8 6c4 2 10 3 18 3 6 0 8 4 8 8v3H8z\" fill=\"#1F4A2E\"/><rect x=\"8\" y=\"46\" width=\"48\" height=\"6\" rx=\"3\" fill=\"#F4E6CC\"/><path d=\"M22 28l-3-6\" stroke=\"#B4532D\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M30 34l6 4M38 36l5 3\" stroke=\"#F4E6CC\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>","bag":"<svg class=\"il\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M22 26c0-15 20-15 20 0\" stroke=\"#1F4A2E\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M12 24h40l5 31H7z\" fill=\"#B4532D\"/><rect x=\"26\" y=\"31\" width=\"12\" height=\"9\" rx=\"2\" fill=\"#F4E6CC\"/><path d=\"M12 24h40\" stroke=\"#1F4A2E\" stroke-width=\"3\"/></svg>","acc":"<svg class=\"il\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><circle cx=\"19\" cy=\"35\" r=\"11\" fill=\"#1F4A2E\" stroke=\"#B4532D\" stroke-width=\"3\"/><circle cx=\"45\" cy=\"35\" r=\"11\" fill=\"#1F4A2E\" stroke=\"#B4532D\" stroke-width=\"3\"/><path d=\"M30 33c1.5-3 3.5-3 4 0\" stroke=\"#B4532D\" stroke-width=\"3\" fill=\"none\"/><path d=\"M9 32L5 23M55 32l4-9\" stroke=\"#B4532D\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"31\" r=\"3\" fill=\"#F4E6CC\" opacity=\".55\"/><circle cx=\"41\" cy=\"31\" r=\"3\" fill=\"#F4E6CC\" opacity=\".55\"/></svg>","make":"<svg class=\"il\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect x=\"21\" y=\"37\" width=\"22\" height=\"20\" rx=\"3\" fill=\"#B4532D\"/><rect x=\"23\" y=\"28\" width=\"18\" height=\"10\" fill=\"#1F4A2E\"/><path d=\"M25 28V13l14 7v8z\" fill=\"#B4532D\"/><path d=\"M21 44h22\" stroke=\"#F4E6CC\" stroke-width=\"2\"/></svg>","jewel":"<svg class=\"il\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M10 10c0 23 9 34 22 34s22-11 22-34\" stroke=\"#B4532D\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M23 50l9-7 9 7-9 12z\" fill=\"#1F4A2E\"/><path d=\"M23 50l9-7 9 7z\" fill=\"#F4E6CC\"/><circle cx=\"32\" cy=\"44\" r=\"2\" fill=\"#B4532D\"/></svg>"};
+  var GROUPS = [
+    {d:'Food', url:'/product-category/food/', items:[['Dried','Dried'],['Frozen','Frozen'],['Fresh','Fresh'],['Grocery','Grocery'],['Herbs and Spices','Herbs & Spices'],['Beverages','Beverages']]},
+    {d:'Fashion', url:'/product-category/fashion/', items:[[null,'Fabric Materials','fabric'],[null,'Head Ties','head'],[null,'Ladies Fashion','dress'],['Mens Fashion','Men’s Fashion'],[null,'Shoes','shoe'],[null,'Handbags','bag'],[null,'Accessories','acc']]},
+    {d:'Beauty', url:'/product-category/beauty/', items:[[null,'Makeup','make'],[null,'Jewellery','jewel'],['Body Cream','Body Care'],['Hair Care','Hair Care']]}
+  ];
+  var box = document.getElementById('cats');
+  GROUPS.forEach(function(g){
+    var grp = el('div','catgroup'); grp.appendChild(el('h3',null,g.d));
+    var row = el('div','cats');
+    g.items.forEach(function(x){
+      var key = x[0], label = x[1], n = key ? DATA.filter(function(q){return q.d===g.d&&q.s===key}) : [];
+      var node;
+      if(n.length){
+        var p = n.filter(function(q){return !q.out})[0] || n[0];
+        node = el('button','cat'); node.type='button';
+        var ring = el('span','ring'); var im = el('img'); im.src = p.t; im.alt=''; ring.appendChild(im); node.appendChild(ring);
+        node.addEventListener('click', function(){ setFilter(g.d,key); scrollToCat(); });
+      } else {
+        node = el('button','cat ext'); node.type='button'; node.addEventListener('click', function(){ toast(label+' products will show here once they are added to the shop.'); });
+        var r2 = el('span','ring'); r2.innerHTML = ILLUS[x[2]]||ILLUS.bag; node.appendChild(r2);
+      }
+      node.appendChild(document.createTextNode(label));
+      row.appendChild(node);
+    });
+    grp.appendChild(row); box.appendChild(grp);
+  });
+})();
+
+/* featured collections: 4 picks */
+(function(){
+  var F=featOf('Food'), Fa=featOf('Fashion'), B=featOf('Beauty');
+  var pick = [F[0],Fa[0],B[0],F[2]].filter(Boolean);
+  var g = document.getElementById('bestgrid');
+  pick.forEach(function(p){ g.appendChild(card(p,true,'Popular')); });
+})();
+
+/* promo banners */
+(function(){
+  var F=featOf('Food'), Fa=featOf('Fashion'), B=featOf('Beauty');
+  var items = [
+    {c:'a', e:'Taste of home', t:'Discover our food range', p:'Staples, spices and drinks for every kitchen.', d:'Food', img:F[3]},
+    {c:'b', e:'Tailored fashion', t:'Men’s sets and agbada', p:'Embroidered tailored sets in sizes S to 3XL.', d:'Fashion', img:Fa[2]},
+    {c:'c', e:'Hair and body', t:'Glow naturally', p:'Hair care and body cream you can count on.', d:'Beauty', img:B[3]}
+  ];
+  var box = document.getElementById('promos');
+  items.forEach(function(x){
+    var d = el('div','promo '+x.c);
+    d.appendChild(el('span','eyebrow',x.e)); d.appendChild(el('h3',null,x.t)); d.appendChild(el('p',null,x.p));
+    var a = el('a','btn sm','Shop '+x.d+' →'); a.href='#catalogue';
+    a.addEventListener('click', function(e){ e.preventDefault(); setFilter(x.d,''); scrollToCat(); });
+    d.appendChild(a);
+    if(x.img){ var w=el('div','pimg'); var im=el('img'); im.src=bigImg(x.img); im.alt=''; w.appendChild(im); d.appendChild(w); }
+    box.appendChild(d);
+  });
+})();
+
+/* catalogue */
+function chip(label, pressed, fn, cls){
+  var b = el('button','chip'+(cls?' '+cls:''),label); b.type='button'; b.setAttribute('aria-pressed', pressed?'true':'false');
+  b.addEventListener('click', fn); return b;
+}
+function filtered(){
+  var q = state.q.trim().toLowerCase();
+  return DATA.filter(function(p){
+    if(state.d!=='All' && p.d!==state.d) return false;
+    if(state.s && p.s!==state.s) return false;
+    if(q && p.n.toLowerCase().indexOf(q)<0) return false;
+    return true;
+  });
+}
+function setFilter(d,s){ state.d=d; state.s=s; state.q=''; state.shown=20; document.getElementById('q-top').value=''; go(pageOf(d), true, true); }
+function scrollToCat(){ go(pageOf(state.d), true); }
+function render(){
+  var HEAD = {All:['Shop','Browse all '+DATA.length+' products. Filter by department and category, or search by name.'],
+    Food:['Food','Fufu, rice, dried fish, seasonings and drinks.'], Fashion:['Fashion','Tailored menswear for every occasion.'], Beauty:['Beauty','Hair care, body cream and glow.']};
+  var hd = HEAD[state.d] || HEAD.All;
+  document.getElementById('shop-title').textContent = hd[0]; document.getElementById('crumb').textContent = hd[0]; document.getElementById('shop-sub').textContent = hd[1];
+  var dc = document.getElementById('dchips'); dc.textContent='';
+  ['All'].concat(DEPTS).forEach(function(d){
+    dc.appendChild(chip(d==='All'?'All ('+DATA.length+')':d+' ('+countOf(d)+')', state.d===d, function(){ setFilter(d,''); }));
+  });
+  var sc = document.getElementById('schips'); sc.textContent='';
+  if(state.d!=='All'){
+    var subs = subsOf(state.d), keys = Object.keys(subs);
+    if(keys.length){
+      sc.appendChild(chip('Everything in '+state.d, !state.s, function(){ setFilter(state.d,''); },'sub'));
+      keys.forEach(function(s){ sc.appendChild(chip(nice(s)+' ('+subs[s]+')', state.s===s, function(){ setFilter(state.d,s); },'sub')); });
+    }
+  }
+  var list = filtered(), box = document.getElementById('list'); box.textContent='';
+  list.slice(0,state.shown).forEach(function(p){ box.appendChild(card(p,false)); });
+  if(!list.length) box.appendChild(el('div','empty','No products match that search. Try a shorter word.'));
+  document.getElementById('status').textContent = 'Showing '+Math.min(state.shown,list.length)+' of '+list.length+' products';
+  document.getElementById('more').hidden = list.length<=state.shown;
+  if(window.scanReveal) scanReveal(box);
+}
+document.getElementById('more').addEventListener('click', function(){ state.shown+=20; render(); });
+
+document.querySelectorAll('[data-dept]').forEach(function(a){
+  a.addEventListener('click', function(e){ e.preventDefault(); setFilter(a.getAttribute('data-dept'),''); scrollToCat(); });
+});
+document.getElementById('topsearch').addEventListener('submit', function(e){
+  e.preventDefault(); var v = document.getElementById('q-top').value;
+  state.d='All'; state.s=''; state.q=v; state.shown=20; render(); scrollToCat();
+});
+document.getElementById('nl').addEventListener('submit', function(e){
+  e.preventDefault();
+  document.getElementById('nl-msg').textContent = 'Newsletter signup connects when the site goes live.';
+});
+render();
+
+/* pages: each section of the site has its own address (#shop, #food, #about ...) */
+var PAGES = ['home','shop','food','fashion','beauty','about','contact'], curPage = null;
+function pageOf(d){ return d==='All' ? 'shop' : d.toLowerCase(); }
+function go(page, keep, noscroll){
+  if(PAGES.indexOf(page)<0) page='home';
+  var fam = ['shop','food','fashion','beauty'].indexOf(page)>-1;
+  if(fam){
+    if(!keep){ state.d = {shop:'All',food:'Food',fashion:'Fashion',beauty:'Beauty'}[page]; state.s=''; state.q=''; state.shown=20; document.getElementById('q-top').value=''; }
+    render();
+  }
+  document.getElementById('page-home').hidden = page!=='home';
+  document.getElementById('page-shop').hidden = !fam;
+  document.getElementById('page-about').hidden = page!=='about';
+  document.getElementById('page-contact').hidden = page!=='contact';
+  curPage = page;
+  if(!noscroll){ var pg = document.getElementById(fam ? 'page-shop' : 'page-'+page); pg.classList.remove('page-in'); void pg.offsetWidth; pg.classList.add('page-in'); }
+  document.querySelectorAll('nav a[data-route]').forEach(function(a){ if(a.getAttribute('data-route')===page) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  try{ if(location.hash!=='#'+page) location.hash = page; }catch(e){}
+  if(!noscroll) window.scrollTo(0,0);
+  if(window.scanReveal) scanReveal(document);
+}
+document.querySelectorAll('[data-route]').forEach(function(a){
+  a.addEventListener('click', function(e){ e.preventDefault(); go(a.getAttribute('data-route')); });
+});
+window.addEventListener('hashchange', function(){ var h = location.hash.slice(1); if(PAGES.indexOf(h)>-1 && h!==curPage) go(h); });
+document.getElementById('cform').addEventListener('submit', function(e){ e.preventDefault(); toast('The message form connects when the site goes live.'); });
+(function(){
+  var bar = document.querySelector('.bar'), mb = document.getElementById('menubtn'), sb = document.getElementById('searchbtn');
+  mb.addEventListener('click', function(){ var o = bar.classList.toggle('menuopen'); mb.setAttribute('aria-expanded', o); });
+  sb.addEventListener('click', function(){ var o = bar.classList.toggle('searching'); sb.setAttribute('aria-expanded', o); if(o) document.getElementById('q-top').focus(); });
+  document.querySelectorAll('nav a').forEach(function(a){ a.addEventListener('click', function(){ bar.classList.remove('menuopen'); mb.setAttribute('aria-expanded','false'); }); });
+  document.getElementById('topsearch').addEventListener('submit', function(){ bar.classList.remove('searching'); });
+})();
+(function(){ var h = (location.hash||'').slice(1); go(PAGES.indexOf(h)>-1 ? h : 'home', false, true); })();
+
+/* scroll reveal: things below the first screen rise into place as they come into view */
+(function(){
+  if(!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.sechead,.tile,.trust li,.cat,.promo,.card,.catgroup h3,.minis a,.info,.cform,.roles,.prose p,.mapcard';
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var t = e.target; t.classList.add('in'); io.unobserve(t);
+      setTimeout(function(){ t.classList.remove('rv','in'); t.style.removeProperty('--d'); }, 1000);
+    });
+  }, {threshold:.08, rootMargin:'0px 0px -4% 0px'});
+  window.scanReveal = function(root){
+    root.querySelectorAll(SEL).forEach(function(n){
+      if(n.__rv) return;
+      var r = n.getBoundingClientRect();
+      if(r.top < window.innerHeight || (!r.width && !r.height)) return;
+      n.__rv = 1;
+      var i = Array.prototype.indexOf.call(n.parentNode.children, n);
+      n.style.setProperty('--d', Math.min(i,5)*70+'ms');
+      n.classList.add('rv'); io.observe(n);
+    });
+  };
+  scanReveal(document);
+})();
+</script>

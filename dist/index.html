@@ -1,0 +1,799 @@
+<meta charset="utf-8">
+<link rel="preload" as="image" href="img/hero1.jpg" fetchpriority="high">
+<title>No. 1 African Choice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: announcement bar, header with pill search and icons, warm hero with product slideshow, three department tiles, trust strip, category circles, featured grid, three promo banners, full catalogue, footer. */
+:root{
+  color-scheme:light; --bg:#F9F6EF; --tint:#F1EBDD; --surface:#FFFFFF; --fg:#1E211B; --muted:#646A5E; --line:#E7E0D1;
+  --brand:#1F4A2E; --brand-fg:#FFFFFF; --cta:#1F4A2E; --cta-fg:#FFFFFF; --price:#1F4A2E; --photo:#FFFFFF;
+  --font-display:"Playfair Display",Georgia,"Times New Roman",serif;
+  --font-body:"Figtree","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:90px}
+a,button,input,select,textarea{touch-action:manipulation}
+@media (min-width:1700px){.wrap{max-width:1360px}.script{right:max(20px,calc((100vw - 1360px)/2 + 20px))}}
+@media (hover:none){.card:hover,.btn:hover,.tile:hover,.promo:hover,.minis a:hover{transform:none;box-shadow:none}.card:hover .pic img,.tile:hover .shots img,.cat:hover .ring{transform:none}}
+@media (pointer:coarse){.chip{min-height:44px}.chip.sub{min-height:40px}.icons a,.icons button{width:46px;height:46px}.hdots button{width:12px;height:12px}.hdots button[aria-current="true"]{width:32px}}
+@media (max-width:360px){.wrap{padding-inline:14px}.hero h1{font-size:2.2rem}.btn{padding:13px 22px}}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--font-body)}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance;letter-spacing:-.005em;font-weight:700}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--cta);outline-offset:3px}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:20px}
+section{padding-block:56px}
+#categories{padding-top:36px}
+.eyebrow{font:700 .72rem/1 var(--font-body);letter-spacing:.2em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:99px;font:700 .95rem/1 var(--font-body);text-decoration:none;background:var(--cta);color:var(--cta-fg);border:2px solid var(--cta);cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+
+.btn.sm{padding:10px 18px;font-size:.82rem}
+.btn.white{background:#fff;color:#1E211B;border-color:#fff}
+.sechead{display:flex;justify-content:space-between;align-items:end;gap:10px 20px;flex-wrap:wrap;margin-bottom:26px}
+.sechead h2{font-size:clamp(1.7rem,3.4vw,2.3rem)}
+.sechead p{color:var(--muted);margin-top:6px}
+.sechead a.all{font:700 .85rem var(--font-body);text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+
+/* announcement */
+.ann{background:var(--brand);color:var(--brand-fg);font:600 .74rem/1 var(--font-body);letter-spacing:.08em;text-transform:uppercase}
+.ann .wrap{display:flex;justify-content:center;gap:8px 40px;flex-wrap:wrap;padding-block:10px;text-align:center}
+
+/* header */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-block:10px}
+.logo{height:46px;width:auto;border-radius:3px}
+nav{display:flex;gap:4px 26px;flex-wrap:wrap}
+nav a{padding:8px 0;text-decoration:none;font:600 .9rem/1 var(--font-body);border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--fg)}
+.search{margin-left:auto;flex:0 1 330px;min-width:0;position:relative}
+.search input{width:100%;min-width:0;padding:12px 16px 12px 42px;border:1px solid var(--line);border-radius:99px;background:var(--tint);color:var(--fg);font:500 .88rem var(--font-body)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round}
+.icons{display:flex;gap:2px}
+.icons a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:var(--fg)}
+.icons a:hover,.icons button:hover{background:var(--tint)}
+.icons button{display:none;place-items:center;width:42px;height:42px;border-radius:50%;border:0;background:none;color:var(--fg);cursor:pointer}
+.icons svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* hero: full-width photo banner; text sits in the open space on the left */
+.hero{--ph:clamp(220px,50vw,560px);--fg:#1E211B;--muted:#5C6256;--brand:#1F4A2E;--price:#1F4A2E;--line:#E0D5BF;color:var(--fg);overflow:hidden;position:relative;
+  background:#DCEBDD}
+.hslide{position:absolute;inset:0;background-repeat:no-repeat;background-position:center 68%;background-size:cover;opacity:0;transform:scale(1);transition:opacity 1.2s ease,transform 30s ease-out}
+.hslide.on{opacity:1;transform:scale(1.06)}
+.hero .wrap{position:relative;z-index:1}
+.hdots{position:absolute;left:0;right:0;bottom:84px;display:flex;justify-content:center;gap:8px;z-index:2}
+.hdots button{width:10px;height:10px;padding:0;border-radius:99px;border:0;background:rgba(31,74,46,.3);cursor:pointer;transition:width .3s,background .3s}
+.hdots button[aria-current="true"]{width:30px;background:#1F4A2E}
+.hero .wrap{display:grid;grid-template-columns:1fr;align-items:center;padding-block:56px 128px;min-height:clamp(560px,43vw,760px)}
+.hero .wrap>div{max-width:560px}
+.hero .eyebrow{color:#1F4A2E;letter-spacing:.28em}
+.hero h1{font-size:clamp(2.6rem,5.4vw,4.6rem);line-height:1.04;margin-block:18px 18px;font-weight:800}
+.hero p{max-width:46ch;font-size:1.08rem;color:#2F3329}
+.hero .btn{margin-top:26px}
+.script{position:absolute;right:max(20px,calc((100vw - 1200px)/2 + 20px));top:22px;font:700 1.9rem/1.05 "Caveat","Segoe Script",cursive;color:#3A3F33;transform:rotate(-6deg);text-align:left;z-index:1}
+/* department tiles: frosted glass cards over a colour bed */
+.glassbed{position:relative;overflow:hidden;border-radius:24px;padding:24px;background:radial-gradient(circle 300px at 10% 25%,#1F4A2E 0,rgba(31,74,46,0) 100%),radial-gradient(circle 320px at 52% 100%,#B4532D 0,rgba(180,83,45,0) 100%),radial-gradient(circle 300px at 92% 30%,#1F4A2E 0,rgba(31,74,46,0) 100%),#EFE6D3}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tile{--fg:#1E211B;color:var(--fg);position:relative;overflow:hidden;border-radius:18px;min-height:260px;padding:28px 46% 28px 28px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.75);box-shadow:0 14px 34px rgba(31,74,46,.18),inset 0 1px 0 rgba(255,255,255,.9)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.tile{background:rgba(255,255,255,.9)}}
+.tile h3{font-size:2.2rem;position:relative;z-index:1}
+.tile p{color:#3F4439;position:relative;z-index:1}
+.tile .btn{margin-top:auto;position:relative;z-index:1}
+.shots{position:absolute;right:12px;top:18px;bottom:18px;display:flex;align-items:center;justify-content:flex-end;width:46%}
+.shots img{width:34%;aspect-ratio:1/1.15;object-fit:contain;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);border-radius:12px;box-shadow:0 8px 18px rgba(31,74,46,.18);margin-left:-9%;padding:4px}
+.shots img:nth-child(2){transform:translateY(-12px) scale(1.12);z-index:1}
+
+/* trust strip */
+.trust{margin-top:-64px;padding-block:0 8px;position:relative;z-index:3}
+.trust ul{list-style:none;margin:0;padding:20px 10px;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.42);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.75);border-radius:18px;box-shadow:0 12px 32px rgba(31,74,46,.14),inset 0 1px 0 rgba(255,255,255,.9)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.trust ul{background:rgba(255,255,255,.88)}}
+.trust li{display:flex;gap:14px;align-items:flex-start;padding-inline:20px;border-left:1px solid rgba(255,255,255,.7)}
+.trust li:first-child{border-left:0}
+.trust svg{width:32px;height:32px;flex:none;fill:none;stroke:var(--brand);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.trust b{display:block;font-size:.9rem}
+.trust span{font-size:.82rem;color:var(--muted);line-height:1.45;display:block}
+
+/* category circles */
+.catgroup+.catgroup{margin-top:30px}
+.catgroup h3{font:700 .85rem/1 var(--font-body);letter-spacing:.16em;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:16px}
+.catgroup h3::before,.catgroup h3::after{content:"";flex:1;max-width:160px;height:1px;background:var(--line)}
+.cats{display:flex;justify-content:center;gap:22px 30px;flex-wrap:wrap}
+.cat{display:flex;flex-direction:column;align-items:center;gap:12px;background:none;border:0;cursor:pointer;color:var(--fg);text-decoration:none;width:104px;font:600 .82rem/1.3 var(--font-body);text-align:center}
+.cat .ring{width:92px;height:92px;border-radius:50%;background:var(--photo);border:1.5px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.cat .ring img{width:76%;height:76%;object-fit:contain}
+.cat .ring svg{width:38px;height:38px;fill:none;stroke:var(--brand);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cat.ext .ring{background:#F4EEE3;border-color:#E7E0D1}
+.cat .ring svg.il{width:80%;height:80%;stroke:none;stroke-width:0}
+.cat:hover .ring{border-color:var(--brand)}
+
+/* product cards */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.card .pic{aspect-ratio:1/1;background:var(--photo);display:grid;place-items:center;text-decoration:none}
+.card .pic img{width:88%;height:88%;object-fit:contain}
+.card .txt{padding:12px 14px 14px;display:flex;flex-direction:column;gap:3px;flex:1}
+.card h3{font:600 .9rem/1.35 var(--font-body);letter-spacing:0;text-wrap:pretty}
+.card .sub{font:500 .78rem/1.2 var(--font-body);color:var(--muted)}
+.card .row{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card .price{font:700 1.02rem/1 var(--font-body);color:var(--price)}
+.card .price s{font-weight:500;font-size:.8rem;color:var(--muted);margin-left:6px}
+.card .price small{font:600 .72rem var(--font-body);color:var(--muted);margin-right:4px}
+.card .cart{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--brand);color:var(--brand-fg);flex:none}
+.card .cart:hover{filter:brightness(1.15)}
+.card .cart svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.badge{position:absolute;left:10px;top:10px;background:var(--brand);color:var(--brand-fg);font:700 .66rem/1 var(--font-body);padding:6px 9px;border-radius:99px;letter-spacing:.04em}
+.badge.out{background:var(--fg);color:var(--bg)}
+.card.out .pic img{opacity:.4}
+
+/* promo banners: frosted glass cards over soft colour */
+.promos{position:relative;overflow:hidden;padding-block:56px;background:radial-gradient(circle 360px at 12% 35%,#1F4A2E 0,rgba(31,74,46,0) 100%),radial-gradient(circle 380px at 50% 95%,#B4532D 0,rgba(180,83,45,0) 100%),radial-gradient(circle 360px at 88% 30%,#1F4A2E 0,rgba(31,74,46,0) 100%),var(--bg)}
+.promos .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.promo{position:relative;overflow:hidden;border-radius:20px;min-height:210px;padding:26px calc(34% + 30px) 26px 26px;color:var(--fg);display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.75);box-shadow:0 14px 34px rgba(31,74,46,.18),inset 0 1px 0 rgba(255,255,255,.9)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.promo{background:rgba(255,255,255,.9)}}
+.promo .eyebrow{color:var(--brand);position:relative}
+.promo h3{font-size:1.7rem;position:relative}
+.promo p{font-size:.9rem;color:#3F4439;position:relative}
+.promo .btn{margin-top:auto;position:relative}
+.promo .pimg{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:34%;aspect-ratio:1/1;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.85);border-radius:14px;display:grid;place-items:center;overflow:hidden;box-shadow:0 10px 24px rgba(31,74,46,.18)}
+.promo .pimg img{width:90%;height:90%;object-fit:contain;mix-blend-mode:multiply}
+
+/* catalogue */
+.catalogue{background:var(--tint)}
+.tools{display:flex;flex-direction:column;gap:12px;margin-bottom:24px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{font:600 .84rem var(--font-body);padding:9px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--brand);color:var(--brand-fg);border-color:var(--brand)}
+.chip.sub{font-size:.8rem;padding:7px 13px}
+.status{color:var(--muted);font-size:.88rem}
+.more{margin-top:28px;text-align:center}
+.empty{padding:40px 0;color:var(--muted);text-align:center;grid-column:1/-1}
+
+/* visit us + map */
+.visithead{text-align:center;padding-block:56px 26px}
+.visithead h2{font-size:clamp(2rem,4.4vw,3rem)}
+.visithead p{color:var(--muted);margin-top:8px}
+.mapwrap{position:relative;height:420px;background:#EDE6D6;overflow:hidden;border-block:1px solid var(--line)}
+.mapwrap svg{position:absolute;inset:0;width:100%;height:100%}
+.mapcard{position:absolute;left:max(20px,calc((100vw - 1200px)/2 + 20px));top:50%;transform:translateY(-50%);background:var(--surface);border-radius:14px;padding:22px;width:min(320px,calc(100% - 40px));box-shadow:0 12px 30px rgba(0,0,0,.15);display:grid;gap:10px}
+.mapcard h3{font-size:1.3rem}
+.mapcard p{font-size:.9rem;color:var(--muted)}
+.mapcard .btn{justify-self:start;margin-top:4px}
+
+/* cart badge, toast, product dialog */
+.icons a{position:relative}
+.cartcount{position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--cta);color:var(--cta-fg);font:700 .68rem/18px var(--font-body);text-align:center}
+.cartcount[hidden]{display:none}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--fg);color:var(--bg);padding:12px 20px;border-radius:99px;font:600 .9rem var(--font-body);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:30;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:rgba(20,25,18,.55);z-index:20;display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mbox{background:var(--bg);border-radius:16px;max-width:760px;width:100%;max-height:calc(100% - 8px);overflow:auto;display:grid;grid-template-columns:1fr 1fr;position:relative}
+.mbox .mpic{background:var(--photo);display:grid;place-items:center;padding:20px;min-height:280px;border-radius:16px 0 0 16px}
+.mbox .mpic img{width:100%;max-height:360px;object-fit:contain}
+.mbox .minfo{padding:30px 26px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;min-width:0}
+.mbox .msub{font:700 .72rem/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.mbox h3{font-size:1.5rem;line-height:1.2}
+.mbox .mprice{font:700 1.4rem/1 var(--font-body);color:var(--price)}
+.mbox .mprice s{font:500 .95rem var(--font-body);color:var(--muted);margin-left:8px}
+.mbox .mnote{font-size:.85rem;color:var(--muted)}
+.mbox .mclose{position:absolute;right:10px;top:10px;width:38px;height:38px;border-radius:50%;border:0;background:var(--surface);color:var(--fg);font-size:1.3rem;cursor:pointer;z-index:1}
+@media (min-width:641px) and (max-width:1000px){#bestgrid{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:640px){
+  .cats{gap:18px 10px}
+  .cat{width:96px}
+  .cat .ring{width:84px;height:84px}
+  .glassbed{padding:14px}
+  .tile{padding-right:44%}
+  .trust{margin-top:-28px}
+  .hdots{bottom:44px}.mbox{grid-template-columns:1fr}.mbox .mpic{border-radius:16px 16px 0 0;min-height:220px}}
+
+/* inner pages */
+.pagehead{background:var(--tint);border-bottom:1px solid var(--line);padding-block:44px 40px;text-align:center}
+.pagehead h1{font-size:clamp(2.2rem,5vw,3.4rem)}
+.pagehead p{color:var(--muted);margin-top:8px}
+.crumb{font:600 .8rem var(--font-body);color:var(--muted);display:block;margin-bottom:10px}
+.crumb b{color:var(--fg)}
+#page-shop .catalogue{background:var(--bg)}
+.aboutgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:start}
+.prose p{margin-bottom:18px;font-size:1.05rem;line-height:1.7;max-width:62ch}
+.prose .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.roles{background:var(--tint);border-radius:14px;padding:26px}
+.roles h3{font-size:1.4rem;margin-bottom:12px}
+.roles ul{list-style:none;margin:0;padding:0}
+.roles li{padding:14px 0;border-top:1px solid var(--line);display:grid;gap:2px}
+.roles li span{color:var(--muted);font-size:.9rem}
+.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.minis a{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;text-decoration:none;display:grid;gap:6px}
+.minis a:hover{border-color:var(--brand)}
+.minis h3{font-size:1.5rem}
+.minis p{color:var(--muted);font-size:.92rem}
+.contactgrid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.infocards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.info{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+.info h3{font:700 .74rem/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.info p{overflow-wrap:anywhere}
+.cform{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px;display:grid;gap:14px;min-width:0}
+.cform h3{font-size:1.4rem}
+.cform label{font:600 .85rem var(--font-body);display:grid;gap:6px}
+.cform input,.cform select,.cform textarea{padding:12px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:500 .95rem var(--font-body);min-width:0;width:100%}
+.cform .btn{justify-self:start}
+@media (max-width:900px){.aboutgrid,.contactgrid{grid-template-columns:1fr}.minis{grid-template-columns:1fr}}
+@media (max-width:560px){.infocards{grid-template-columns:1fr}}
+
+/* motion */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.hero .wrap>div>*{animation:rise .7s ease both}
+.hero .wrap>div>:nth-child(2){animation-delay:.1s}
+.hero .wrap>div>:nth-child(3){animation-delay:.2s}
+.hero .wrap>div>:nth-child(4){animation-delay:.3s}
+.hero .wrap>div>:nth-child(5){animation-delay:.4s}
+.script{animation:rise .9s ease .5s both}
+.page-in{animation:rise .45s ease both}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+.card{transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(30,33,27,.12)}
+.card .pic img{transition:transform .35s}
+.card:hover .pic img{transform:scale(1.05)}
+.btn{transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-2px)}
+.tile,.promo,.minis a{transition:transform .3s,border-color .3s}
+.tile:hover,.promo:hover,.minis a:hover{transform:translateY(-4px)}
+.tile .shots img{transition:transform .4s}
+.tile:hover .shots img{transform:translateY(-6px) scale(1.03)}
+.cat .ring{transition:transform .25s,border-color .25s}
+.cat:hover .ring{transform:scale(1.07)}
+.cartcount.pop{animation:pop .35s ease}
+.chip{transition:background .2s,color .2s,border-color .2s}
+
+/* footer */
+footer{padding-block:48px 24px;background:var(--tint);color:var(--fg);border-top:1px solid var(--line)}
+.fcols{display:grid;grid-template-columns:1.3fr .8fr 1fr 1.2fr 1.2fr;gap:30px}
+footer h4{margin:0 0 14px;font:700 .74rem/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.88rem}
+footer a{text-decoration:none;opacity:.85}
+footer a:hover{opacity:1;text-decoration:underline}
+footer address{font-style:normal;font-size:.88rem;opacity:.9;display:grid;gap:8px;overflow-wrap:anywhere}
+footer .blurb{opacity:.85;font-size:.88rem;margin-top:14px;max-width:26ch}
+.nl{display:grid;gap:10px}
+.nl input{min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:99px;background:#fff;color:#1E211B;font:500 .9rem var(--font-body)}
+.nl .btn{justify-content:center;padding-block:12px}
+.nl p{font-size:.8rem;opacity:.85}
+.copyright{text-align:center;opacity:.8;font-size:.8rem;margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+
+@media (max-width:1000px){
+  .script{display:none}
+  .hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(226,238,228,.96) 0%,rgba(226,238,228,.9) 50%,rgba(226,238,228,0) 80%)}
+  .hero .wrap{min-height:0;padding-bottom:calc(min(70vw,420px) + 40px)}
+  .hslide{background-position:72% bottom}
+  .tiles,.promos .row3{grid-template-columns:1fr}
+  .tile{min-height:220px}
+  .trust ul{grid-template-columns:1fr 1fr;gap:20px 0}
+  .trust li:nth-child(3){border-left:0}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .fcols{grid-template-columns:1fr 1fr}
+  nav{display:none;order:10;flex:1 1 100%;flex-direction:column;flex-wrap:nowrap;gap:0;padding:2px 0 8px;border-top:1px solid var(--line)}
+  .bar.menuopen nav{display:flex}
+  nav a{padding:13px 4px;font-size:1rem;border-bottom:1px solid var(--line)}
+  .icons .menubtn{display:grid}
+  .search{flex:1 1 200px}
+}
+@media (max-width:700px){
+  .mapwrap{height:auto;display:flex;flex-direction:column}
+  .mapwrap svg{position:relative;height:260px}
+  .mapcard{position:static;transform:none;width:auto;margin:-36px 16px 16px;z-index:1}
+}
+@media (max-width:640px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .trust ul{grid-template-columns:1fr}
+  .trust li{border-left:0;padding-block:2px}
+  .fcols{grid-template-columns:1fr}
+  section{padding-block:40px}
+  .hero .wrap{padding-top:34px}
+  .bar .wrap{flex-wrap:wrap}
+  .search{display:none;order:9;flex:1 1 100%}
+  .bar.searching .search{display:block}
+  .icons .searchbtn{display:grid}
+  .bar .wrap{gap:8px 12px;padding-block:8px}
+  .ann{font-size:.64rem;letter-spacing:.04em}
+  .ann .wrap{padding-block:8px;line-height:1.35}
+  .ann .wrap span:nth-child(2){display:none}
+  .icons{margin-left:auto}
+  .logo{height:40px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+
+<div class="ann"><div class="wrap">
+  <span>Delivery across Australia, charges shown at checkout</span>
+  <span>Open Monday to Saturday, 10am to 6:30pm</span>
+</div></div>
+
+<header class="bar">
+  <div class="wrap">
+    <a href="#home" data-route="home" aria-label="No. 1 African Choice home"><img class="logo" src="img/logo.jpg" alt="No1 African Choice" width="114" height="46"></a>
+    <nav aria-label="Main">
+      <a href="#home" data-route="home" aria-current="page">Home</a>
+      <a href="#shop" data-route="shop">Shop</a>
+      <a href="#food" data-route="food">Food</a>
+      <a href="#fashion" data-route="fashion">Fashion</a>
+      <a href="#beauty" data-route="beauty">Beauty</a>
+      <a href="#about" data-route="about">About</a>
+      <a href="#contact" data-route="contact">Contact</a>
+    </nav>
+    <form class="search" id="topsearch" role="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q-top" type="search" placeholder="Search for products or brands" aria-label="Search products">
+    </form>
+    <div class="icons">
+      <button type="button" class="searchbtn" id="searchbtn" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+      <a href="#" data-soon="Customer accounts will work when the site goes live." aria-label="My account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a>
+      <a href="#" id="cartlink" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span class="cartcount" id="cartcount" hidden>0</span></a>
+      <button type="button" class="menubtn" id="menubtn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<div id="page-home">
+  <div class="hero" id="hero">
+    <div class="hslide on" style="background-image:url(img/hero1.jpg)"></div>
+    <div class="hslide" data-bg="img/hero2.jpg"></div>
+    <div class="hdots" id="hdots" role="group" aria-label="Banner pictures"></div>
+    <div class="script" aria-hidden="true">Good food,<br>good style,<br>good days.</div>
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">African store in Bankstown, NSW</span>
+        <h1>African Food, Fashion and Beauty</h1>
+        <p>Pantry staples, tailored menswear and hair and body care from across Africa. Shop in store, or order online and have it delivered across Australia.</p>
+        <a class="btn" href="#catalogue" data-dept="All">Shop now <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="trust"><div class="wrap"><ul>
+    <li><svg viewBox="0 0 32 32"><path d="M3 9h17v13H3z"/><path d="M20 13h6l3 4v5h-9"/><circle cx="9" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/></svg><div><b>Australia-wide delivery</b><span>Cost and time show at checkout.</span></div></li>
+    <li><svg viewBox="0 0 32 32"><path d="M4 14l12-9 12 9v13H4V14z"/><path d="M13 27v-8h6v8"/></svg><div><b>Visit the store</b><span>Shop 1, 12 Restwell St, Bankstown.</span></div></li>
+    <li><svg viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="18" rx="3"/><path d="M3 13h26M8 20h6"/></svg><div><b>Secure card payments</b><span>We accept credit cards.</span></div></li>
+    <li><svg viewBox="0 0 32 32"><path d="M4 11l12-6 12 6-12 6-12-6z"/><path d="M4 17l12 6 12-6M4 23l12 6 12-6"/></svg><div><b>Retail and wholesale</b><span>Bulk buyers can send an enquiry.</span></div></li>
+  </ul></div></div>
+
+  <section style="padding-bottom:0">
+    <div class="wrap">
+      <div class="sechead">
+        <div><h2>Shop by Category</h2><p>Everything you love for a more beautiful life, in one place.</p></div>
+        <a class="all" href="#shop" data-route="shop">View all products &rarr;</a>
+      </div>
+      <div class="glassbed"><div class="tiles" id="tiles"></div></div>
+    </div>
+  </section>
+
+  
+  
+  <section style="padding-top:48px">
+    <div class="wrap">
+      <div class="sechead">
+        <div><h2>Featured Collections</h2><p>Popular picks from our food, fashion and beauty shelves.</p></div>
+        <a class="all" href="#catalogue" data-dept="All">View all products &rarr;</a>
+      </div>
+      <div class="grid" id="bestgrid"></div>
+    </div>
+  </section>
+
+  <div class="promos"><div class="wrap"><div class="row3" id="promos"></div></div></div>
+
+</div>
+
+<div id="page-shop" hidden>
+  <div class="pagehead"><div class="wrap">
+    <span class="crumb">Home / <b id="crumb">Shop</b></span>
+    <h1 id="shop-title">Shop</h1>
+    <p id="shop-sub"></p>
+  </div></div>
+  <section class="catalogue" id="catalogue">
+    <div class="wrap">
+            <div class="tools">
+        <div class="chips" id="dchips" role="group" aria-label="Department"></div>
+        <div class="chips" id="schips" role="group" aria-label="Category"></div>
+        <div class="status" id="status" aria-live="polite"></div>
+      </div>
+      <div class="grid" id="list"></div>
+      <div class="more"><button class="btn line" id="more" type="button">Show more</button></div>
+    </div>
+  </section>
+</div>
+
+<div id="page-about" hidden>
+  <div class="pagehead"><div class="wrap">
+    <span class="crumb">Home / <b>About us</b></span>
+    <h1>About Us</h1>
+    <p>Your first choice for African food, fashion and beauty.</p>
+  </div></div>
+  <section><div class="wrap">
+    <div class="aboutgrid">
+      <div class="prose">
+        <p>Welcome to No1 African Choice, where we specialise as a leading retailer, importer, wholesaler, and manufacturer of African food, food ingredients, and spices. Our dedication to excellence is reflected in our meticulous selection process, ensuring that only the highest quality products make it to your table. Whether you're looking to indulge in authentic African cuisine or seeking premium ingredients to elevate your dishes, we are your ultimate source.</p>
+        <p>At No1 African Choice, we take pride in being your first choice not only for African food but also for fashion and beauty essentials. Our diverse range of offerings caters to every aspect of your lifestyle, providing you with unparalleled variety and quality in every purchase.</p>
+        <p>Experience the essence of Africa with No1 African Choice, where our commitment to excellence and customer satisfaction is second to none. Join us on a journey of flavour, culture, and elegance, and discover why we are the preferred destination for all your African food, fashion, and beauty needs.</p>
+        <div class="cta">
+          <a class="btn" href="#shop" data-route="shop">Shop now <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn" href="#contact" data-route="contact">Contact us</a>
+        </div>
+      </div>
+      <aside class="roles">
+        <h3>What we do</h3>
+        <ul>
+          <li><b>Retailer</b><span>Food, fashion and beauty essentials, in store and online.</span></li>
+          <li><b>Importer</b><span>African food, food ingredients and spices.</span></li>
+          <li><b>Wholesaler</b><span>Supply for retail and trade customers.</span></li>
+          <li><b>Manufacturer</b><span>Food ingredients and spices.</span></li>
+        </ul>
+      </aside>
+    </div>
+    <div class="minis">
+      <a href="#food" data-route="food"><h3>Food</h3><p>African food, ingredients and spices.</p></a>
+      <a href="#fashion" data-route="fashion"><h3>Fashion</h3><p>Tailored menswear and more.</p></a>
+      <a href="#beauty" data-route="beauty"><h3>Beauty</h3><p>Hair care and body care.</p></a>
+    </div>
+  </div></section>
+</div>
+
+<div id="page-contact" hidden>
+  <div class="pagehead"><div class="wrap">
+    <span class="crumb">Home / <b>Contact</b></span>
+    <h1>Contact Us</h1>
+    <p>Visit the store, call us or send a message.</p>
+  </div></div>
+  <section><div class="wrap contactgrid">
+    <div class="infocards">
+      <div class="info"><h3>Address</h3><p>Shop 1, 12 Restwell Street<br>Bankstown NSW 2200</p></div>
+      <div class="info"><h3>Hours</h3><p>Monday to Saturday<br>10am to 6:30pm<br>Sundays closed</p></div>
+      <div class="info"><h3>Phone</h3><p>Landline: 02 8747 4142<br>Mobile: 0409 909 891</p></div>
+      <div class="info"><h3>Email</h3><p>hello@no1africanchoice.com.au</p></div>
+    </div>
+    <form class="cform" id="cform">
+      <h3>Send us a message</h3>
+      <label for="c-name">Your name<input id="c-name" type="text" required></label>
+      <label for="c-email">Email<input id="c-email" type="email" required></label>
+      <label for="c-topic">What is it about?<select id="c-topic"><option>Retail enquiry</option><option>Wholesale enquiry</option><option>Delivery</option><option>Something else</option></select></label>
+      <label for="c-msg">Message<textarea id="c-msg" rows="4" required></textarea></label>
+      <button class="btn" type="submit">Send message</button>
+    </form>
+  </div></section>
+</div>
+</main>
+
+<section class="visit" id="map" style="padding:0">
+  <div class="visithead"><div class="wrap"><h2>Visit Us Today</h2><p>Shop 1, 12 Restwell Street, Bankstown NSW 2200</p></div></div>
+  <div class="mapwrap">
+    <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sketch map of Bankstown showing the store on Restwell Street">
+      <rect width="1200" height="420" fill="#EDE6D6"/>
+      <g fill="#D8E2CB"><rect x="70" y="40" width="190" height="95" rx="10"/><rect x="900" y="270" width="230" height="110" rx="10"/><rect x="980" y="28" width="160" height="82" rx="10"/><rect x="330" y="300" width="150" height="90" rx="10"/></g>
+      <g fill="none" stroke="#FFFFFF" stroke-linecap="round">
+        <path stroke-width="4" d="M0 70H1200M0 165H1200M0 255H1200M0 360H1200M270 0V420M440 0V420M640 0V420M850 0V420M1050 0V420"/>
+        <path stroke-width="9" d="M0 120H1200M0 210H1200M0 305H1200M180 0V420M360 0V420M540 0V420M940 0V420"/>
+      </g>
+      <path d="M720 0L790 420" stroke="#E4C9AE" stroke-width="18" fill="none"/>
+      <g font-family="Figtree,Arial,sans-serif" font-size="15" fill="#6B6657" font-weight="600">
+        <text x="560" y="104" font-size="19" font-weight="700">Bankstown</text>
+        <text x="860" y="200">Restwell St</text>
+        <text x="200" y="296">Chapel Rd</text>
+        <text x="1010" y="155">Rickard Rd</text>
+      </g>
+      <g transform="translate(640 210)">
+        <path d="M0 0C-10-14-22-26-22-40A22 22 0 0 1 22-40C22-26 10-14 0 0Z" fill="#B4532D"/>
+        <circle cx="0" cy="-40" r="8" fill="#FFFFFF"/>
+      </g>
+      <text x="672" y="178" font-family="Figtree,Arial,sans-serif" font-size="17" font-weight="700" fill="#1F4A2E">No. 1 African Choice</text>
+    </svg>
+    <div class="mapcard">
+      <h3>Find the store</h3>
+      <p>Shop 1, 12 Restwell Street<br>Bankstown NSW 2200</p>
+      <p>Mon to Sat, 10am to 6:30pm<br>Sundays closed</p>
+      <a class="btn sm" href="https://www.google.com/maps/search/?api=1&amp;query=Shop+1%2C+12+Restwell+Street%2C+Bankstown+NSW+2200" target="_blank" rel="noopener">Open in Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<footer id="visit">
+  <div class="wrap">
+    <div class="fcols">
+      <div>
+        <img class="logo" id="flogo" alt="No1 African Choice" width="114" height="46">
+        <p class="blurb">African food, fashion and beauty in Bankstown, NSW.</p>
+      </div>
+      <div><h4>Quick links</h4><ul>
+        <li><a href="#home" data-route="home">Home</a></li><li><a href="#shop" data-route="shop">Shop</a></li><li><a href="#about" data-route="about">About us</a></li>
+        <li><a href="#catalogue" data-dept="Food">Food</a></li>
+        <li><a href="#catalogue" data-dept="Beauty">Beauty</a></li>
+      </ul></div>
+      <div><h4>Customer care</h4><ul>
+        <li><a href="#contact" data-route="contact">Customer care</a></li>
+        <li><a href="#" data-soon="The terms and conditions page is added when the site goes live.">Terms and conditions</a></li>
+        <li><a href="#" data-soon="The privacy policy page is added when the site goes live.">Privacy policy</a></li>
+      </ul></div>
+      <div><h4>Contact</h4><address>
+        <span>Landline: 02 8747 4142</span><span>Mobile: 0409 909 891</span>
+        <span>hello@no1africanchoice.com.au</span>
+        <span>Shop 1, 12 Restwell Street, Bankstown NSW 2200</span>
+        <span>Mon to Sat 10am to 6:30pm. Sundays closed.</span>
+      </address></div>
+      <div><h4>Newsletter</h4>
+        <form class="nl" id="nl"><input id="nl-email" type="email" placeholder="Enter your email" aria-label="Email address" required><button class="btn" type="submit">Subscribe</button><p id="nl-msg">Get news about new stock and promotions.</p></form>
+      </div>
+    </div>
+    <div class="copyright">&copy; No. 1 African Choice. All rights reserved.</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="modal" hidden>
+  <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <button class="mclose" id="mclose" type="button" aria-label="Close">&times;</button>
+    <div class="mpic"><img id="m-img" alt=""></div>
+    <div class="minfo">
+      <span class="msub" id="m-sub"></span>
+      <h3 id="m-title"></h3>
+      <div class="mprice" id="m-price"></div>
+      <p class="mnote" id="m-note"></p>
+      <button class="btn" id="m-add" type="button">Add to cart</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var DATA = [{"id":"159","n":"Royal Attieke 500g","d":"Food","s":"Dried","p":10,"t":"img/s159.jpg"},{"id":"160","n":"Larsor Beef Seasoning 10g","d":"Food","s":"Grocery","p":2.5,"t":"img/s160.jpg"},{"id":"164","n":"Ad-Ola Foods Cassava Fufu 1kg","d":"Food","s":"Dried","p":10,"t":"img/s164.jpg"},{"id":"165","n":"Aguleri Ede Uri Cocoyam Soup Thickener 200g","d":"Food","s":"Grocery","p":10,"t":"img/s165.jpg"},{"id":"166","n":"Asia Specialities Sweet Chilli Sauce 700ml","d":"Food","s":"Grocery","p":10,"t":"img/s166.jpg"},{"id":"195","n":"Royco Beef Flavour Cube 40 x 4g","d":"Food","s":"Grocery","p":10,"t":"img/s195.jpg"},{"id":"196","n":"M & J Bourghal Coarse Yellow 1kg","d":"Food","s":"Dried","p":5,"t":"img/s196.jpg"},{"id":"199","n":"Sun Rice Australian Long Grain White Rice 500g","d":"Food","s":"Dried","p":5,"t":"img/s199.jpg"},{"id":"203","n":"Golden Choice Broken Rice 1kg | 2kg | 25kg","d":"Food","s":"Dried","p":3.99,"t":"img/s203.jpg","to":50,"f":1,"b":"img/m203.jpg"},{"id":"227","n":"Men's 2 Piece Set Tailored Half Button Embraided Long Sleeve Top with Tailored Trouser","d":"Fashion","s":"Mens Fashion","p":199,"t":"img/s227.jpg","f":1,"b":"img/m227.jpg"},{"id":"229","n":"Men's 2 Piece Set Tailored Half Button Embraided Long Sleeve Top with Tailored Trouser","d":"Fashion","s":"Mens Fashion","p":175,"t":"img/s229.jpg","f":1,"b":"img/m229.jpg"},{"id":"231","n":"Men's 3 Piece Set Tailored Half Button Embraided Long Sleeve Top and Agbada with Tailored Trouser","d":"Fashion","s":"Mens Fashion","p":310,"t":"img/s231.jpg","f":1,"b":"img/m231.jpg"},{"id":"234","n":"Men's 2 Piece Set Tailored Half Button Embraided Long Sleeve Top with Tailored Trouser","d":"Fashion","s":"Mens Fashion","p":180,"t":"img/s234.jpg","out":1,"f":1,"b":"img/m234.jpg"},{"id":"240","n":"ORS Olive Oil Nourishing Sheen Spray 332g","d":"Beauty","s":"Hair Care","p":18,"t":"img/s240.jpg"},{"id":"242","n":"Worlds of Curls Moisturizing  Oil Sheen Spray 237ml","d":"Beauty","s":"Hair Care","p":20,"t":"img/s242.jpg"},{"id":"244","n":"Mera Amla Indian Hair Oil Length & Strength Shine Conditioner 1L","d":"Beauty","s":"Hair Care","p":15,"t":"img/s244.jpg"},{"id":"246","n":"ORS Hairepair Banana & Bamboo Nourishing Conditioner 370ml","d":"Beauty","s":"Hair Care","p":15,"t":"img/s246.jpg"},{"id":"250","n":"Cantu Shea Butter Moisturizing Twist & Lock Gel 370g","d":"Beauty","s":"Hair Care","p":25,"t":"img/s250.jpg","f":1,"b":"img/m250.jpg"},{"id":"252","n":"Texture My Way Herbal Conditioning Curl Keeper Moisturizing Hair Lotion 355ml","d":"Beauty","s":"Hair Care","p":15,"t":"img/s252.jpg"},{"id":"254","n":"ORS Olive Oil No-Lye Hair Relaxer Kit Extra Strength 481g","d":"Beauty","s":"Hair Care","p":20,"t":"img/s254.jpg"},{"id":"256","n":"ORS Olive Oil No-Lye Hair Relaxer kit includes Moisturizing Lotion & Wrap/Set Mousse 481g","d":"Beauty","s":"Hair Care","p":20,"t":"img/s256.jpg"},{"id":"258","n":"ORS Olive Oil Girls Relaxer with Built-In Protection Plus 255g","d":"Beauty","s":"Hair Care","p":22,"t":"img/s258.jpg"},{"id":"260","n":"Dark & Lovely Triple Nourished Silkening Relaxer Application Kit 453.5g","d":"Beauty","s":"Hair Care","p":20,"t":"img/s260.jpg"},{"id":"262","n":"Soft & Beautiful Texture Softener No Lye System Application Children's Kit 340g","d":"Beauty","s":"Hair Care","p":22,"t":"img/s262.jpg"},{"id":"270","n":"Ola-Ola Cassava Starch Super High Grade 1.815kg","d":"Food","s":"Dried","p":25,"t":"img/s270.jpg"},{"id":"271","n":"Knorr Chicken Seasoning Powder Sachet 2g","d":"Food","s":"Grocery","p":2.5,"t":"img/s271.jpg"},{"id":"273","n":"Kitchen Glory Chicken Seasoning Powder Sachet 10g","d":"Food","s":"Grocery","p":2.5,"t":"img/s273.jpg"},{"id":"274","n":"Napolina Chopped Tomatoes 400g","d":"Food","s":"Grocery","p":5,"t":"img/s274.jpg"},{"id":"275","n":"Onga Mama's Helping Hand Classique Bouillon Powder Sachet 55g","d":"Food","s":"Grocery","p":3,"t":"img/s275.jpg"},{"id":"276","n":"Let's Jam Conditional & Shine Extra Hold 397g","d":"Beauty","s":"Hair Care","p":20,"t":"img/s276.jpg"},{"id":"277","n":"Shine 'n Jam Conditional Gel Extra Hold with Honey Extract 113.3g | 227g","d":"Beauty","s":"Hair Care","p":20,"t":"img/s277.jpg","to":25},{"id":"279","n":"Jumbo Crayfish Flavour Stock 1kg","d":"Food","s":"Grocery","p":20,"t":"img/s279.jpg"},{"id":"280","n":"De Rica Tomato Paste 70g | 210g | 400g | 800g","d":"Food","s":"Grocery","p":5,"t":"img/s280.jpg","to":20},{"id":"281","n":"Maggi Chicken Stock Cubes 72g","d":"Food","s":"Grocery","p":5,"t":"img/s281.jpg"},{"id":"285","n":"HCN Brown Fine Bulgur 1kg","d":"Food","s":"Dried","p":5,"t":"img/s285.jpg"},{"id":"346","n":"Noxa Tissue Oil with Noxalin Oil 200ml","d":"Beauty","s":"Body Cream","p":20,"t":"img/s346.jpg"},{"id":"347","n":"White Secret Brightening & Lightening Specialized Cream 70g","d":"Beauty","s":"Body Cream","p":12,"t":"img/s347.jpg"},{"id":"349","n":"TAMA Scented Unrefined Shea Butter 200g","d":"Beauty","s":"Body Cream","p":12,"t":"img/s349.jpg"},{"id":"350","n":"White Secret DSR Dark Spot Remover 30ml","d":"Beauty","s":"Body Cream","p":15,"t":"img/s350.jpg"},{"id":"351","n":"Nestle Golden Morn Maize & Soya Protein 300g | 600g | 900g","d":"Food","s":"Dried","p":20,"t":"img/s351.jpg","to":35},{"id":"352","n":"Oxford Brand Sweetened Cabin Biscuits 350g","d":"Food","s":"Dried","p":15,"t":"img/s352.jpg"},{"id":"360","n":"Light Up Dark Spots Correcting Serum with Vitamin B3 30ml","d":"Beauty","s":"Body Cream","p":20,"t":"img/s360.jpg"},{"id":"361","n":"Krio Aroma Granulated Chicken Booster 800g","d":"Food","s":"Grocery","p":15,"t":"img/s361.jpg"},{"id":"362","n":"Praise Premium Quality African Palm Oil","d":"Food","s":"Grocery","p":15,"t":"img/s362.jpg","to":27},{"id":"363","n":"Checkers Custard Powder Vanilla Flavour 2kg","d":"Food","s":"Dried","p":45,"t":"img/s363.jpg"},{"id":"364","n":"Krio Aroma Vanilla Sugar 500g","d":"Food","s":"Dried","p":12,"t":"img/s364.jpg"},{"id":"365","n":"Krio Krush Simple & Tasty The Original Flavon Chicken Salt 450g","d":"Food","s":"Dried","p":10,"t":"img/s365.jpg"},{"id":"367","n":"Benny Powdered Chicken Flavoured Stock 17g","d":"Food","s":"Grocery","p":3,"t":"img/s367.jpg"},{"id":"369","n":"Chapter 2000 Hair Food 1000g","d":"Beauty","s":"Hair Care","p":30,"t":"img/s369.jpg","f":1,"b":"img/m369.jpg"},{"id":"370","n":"Odogwu Bitters Herbal Drink 200 ml","d":"Food","s":"Beverages","p":35,"t":"img/s370.jpg"},{"id":"371","n":"D'General Bitters 200ml","d":"Food","s":"Beverages","p":35,"t":"img/s371.jpg"},{"id":"372","n":"54 Africana Premium Quality Herbal Bitters Ganik Herbal Extract Non-Alcoholic 250ml","d":"Food","s":"Beverages","p":45,"t":"img/s372.jpg","out":1},{"id":"373","n":"RAWH Bitters 200ml","d":"Food","s":"Beverages","p":35,"t":"img/s373.jpg"},{"id":"374","n":"SoftSheen Carson Magic Fragrant Shaving Powder 4.5oz","d":"Beauty","s":"Body Cream","p":12,"t":"img/s374.jpg"},{"id":"375","n":"JRA Original Foundation Body Cream 220g","d":"Beauty","s":"Body Cream","p":20,"t":"img/s375.jpg","f":1,"b":"img/m375.jpg"},{"id":"376","n":"Olekoko Herbal Mixture For Manpower and Energy Non-Alcoholic 100ml","d":"Food","s":"Beverages","p":20,"t":"img/s376.jpg","f":1,"b":"img/m376.jpg"},{"id":"377","n":"Jekonmo Herbal Herbal Mixture 100ml","d":"Food","s":"Beverages","p":20,"t":"img/s377.jpg"},{"id":"378","n":"Dermaliss De Beaute Action Rapid Body lotion Cleaner 125ml","d":"Beauty","s":"Body Cream","p":20,"t":"img/s378.jpg"},{"id":"379","n":"Orijin Bitters Spirit Drink Bitter Sweet Herbal Elixir for Refreshing Vitality 200ml","d":"Food","s":"Beverages","p":35,"t":"img/s379.jpg","out":1},{"id":"380","n":"Dorobucci Herbal Liquor-the Jedi man 375ml","d":"Food","s":"Beverages","p":45,"t":"img/s380.jpg","out":1},{"id":"381","n":"Ever Sheen Cocoa Butter Hand and Body Lotion 750ml","d":"Beauty","s":"Body Cream","p":20,"t":"img/s381.jpg","f":1,"b":"img/m381.jpg"},{"id":"382","n":"Mane ‘n Tail Braid Sheen Ultimate Control Conditioning Spray 355ml","d":"Beauty","s":"Hair Care","p":15,"t":"img/s382.jpg"},{"id":"383","n":"BB Clear 5 in 1 Lightening Lotion with AHA 300ml","d":"Beauty","s":"Body Cream","p":20,"t":"img/s383.jpg"},{"id":"384","n":"Dax Hair Cream Pomade With Lanolin, Castor Oli And Olive Oil 397ml","d":"Beauty","s":"Hair Care","p":15,"t":"img/s384.jpg"},{"id":"385","n":"Chambers Chapter 2000 Super Hair Growth Scalp Treatment 160g","d":"Beauty","s":"Hair Care","p":25,"t":"img/s385.jpg"},{"id":"386","n":"Even Sheen Cocoa Butter Crème 250ml","d":"Beauty","s":"Body Cream","p":15,"t":"img/s386.jpg"},{"id":"388","n":"Clere Pure Glycerine 100ml","d":"Beauty","s":"Body Cream","p":10,"t":"img/s388.jpg"},{"id":"389","n":"Pure White Gold Glowing Lotion 400ml","d":"Beauty","s":"Body Cream","p":25,"t":"img/s389.jpg","f":1,"b":"img/m389.jpg"},{"id":"392","n":"Jamaican Mango & Lime Original Pure Jamaican Black Castor Oil 8oz","d":"Food","s":"Grocery","p":25,"t":"img/s392.jpg"},{"id":"393","n":"B.B. Clear AHA Unifying Serum Oil with Vitamin C 30ml","d":"Beauty","s":"Body Cream","p":20,"t":"img/s393.jpg"},{"id":"394","n":"DAX Short And Neat 99g","d":"Beauty","s":"Hair Care","p":12,"t":"img/s394.jpg"},{"id":"395","n":"Nice & Lovely Pure Glycerine 110ml","d":"Beauty","s":"Body Cream","p":12,"t":"img/s395.jpg"},{"id":"396","n":"Shalina Betasol Lotion 30ml","d":"Beauty","s":"Body Cream","p":15,"t":"img/s396.jpg"},{"id":"397","n":"CAIKE Herbal Whitening Anti Spot Cream 25g","d":"Beauty","s":"Body Cream","p":20,"t":"img/s397.jpg"},{"id":"398","n":"JRA Cosmetics Foundation Body Cream 40g","d":"Beauty","s":"Body Cream","p":25,"t":"img/s398.jpg"},{"id":"527","n":"Koo Chakalaka Mild & Spicy Mix Vegetable 410g","d":"Food","s":"Grocery","p":7,"t":"img/s527.jpg"},{"id":"528","n":"Glenryck Pilchards in Tomato Sauce 155g | 400g","d":"Food","s":"Grocery","p":3,"t":"img/s528.jpg","to":5},{"id":"530","n":"Goya Premium Black Beans 15.5oz 439g","d":"Food","s":"Grocery","p":5,"t":"img/s530.jpg"},{"id":"531","n":"Marina BBQ Salt with Lemon Pepper 400g","d":"Food","s":"Herbs and Spices","p":8.5,"t":"img/s531.jpg"},{"id":"532","n":"GOYA Pinto Beam Frijoles Pinto 439g","d":"Food","s":"Grocery","p":5,"t":"img/s532.jpg"},{"id":"533","n":"Tai-yo Mackerel in Chilli Tomato Sauce 190g","d":"Food","s":"Grocery","p":5,"t":"img/s533.jpg"},{"id":"535","n":"Munro Glucose-D Instant Energy Fast","d":"Food","s":"Beverages","p":15,"t":"img/s535.jpg","to":25,"f":1,"b":"img/m535.jpg"},{"id":"536","n":"Bakers Choc.kits White Choc Oat Biscuits Vanilla Flavoured 200g 7.05oz","d":"Food","s":"Dried","p":8,"t":"img/s536.jpg"},{"id":"537","n":"Bakers Kips Bacon Flavoured Crackers 200g 7.05oz","d":"Food","s":"Dried","p":8,"t":"img/s537.jpg","f":1,"b":"img/m537.jpg"},{"id":"538","n":"Bakers Romany Creams Classic Chocolate 190G","d":"Food","s":"Dried","p":8,"t":"img/s538.jpg"},{"id":"539","n":"St Louis Cube Sugar 500g","d":"Food","s":"Grocery","p":15,"t":"img/s539.jpg"},{"id":"540","n":"Bakers Lemon Cream Biscuits 190g","d":"Food","s":"Dried","p":7.99,"t":"img/s540.jpg"},{"id":"541","n":"Bakers Strawberry Flavored Biscuits 180g","d":"Food","s":"Dried","p":7.99,"t":"img/s541.jpg"},{"id":"542","n":"Top Score Maize Flavoured 1kg","d":"Food","s":"Dried","p":10,"t":"img/s542.jpg"},{"id":"545","n":"Paulee's Chilly Shitto Sauce 500g","d":"Food","s":"Grocery","p":20,"t":"img/s545.jpg"},{"id":"546","n":"Golden Country Corned Beef 326g 11.5oz","d":"Food","s":"Grocery","p":6.99,"t":"img/s546.jpg"},{"id":"547","n":"Robertsons Steak and Chops Spice 86g","d":"Food","s":"Herbs and Spices","p":5,"t":"img/s547.jpg"},{"id":"548","n":"Pan White Corn Flour 1kg 35.27oz","d":"Food","s":"Dried","p":6,"t":"img/s548.jpg"},{"id":"549","n":"Peak Gold Full Cream Unsweetened Evaporated Milk Tin","d":"Food","s":"Grocery","p":4,"t":"img/s549.jpg","out":1},{"id":"550","n":"Young’s Town Sardines in Tomato Sauce 155g | 425g","d":"Food","s":"Grocery","p":3,"t":"img/s550.jpg","to":5},{"id":"551","n":"Robertson's Spices Salt and Vinegar 103g","d":"Food","s":"Grocery","p":5,"t":"img/s551.jpg"},{"id":"552","n":"Simas Margarine 250g","d":"Food","s":"Herbs and Spices","p":7.99,"t":"img/s552.jpg","f":1,"b":"img/m552.jpg"},{"id":"553","n":"Royco Usavi Mix Chicken Soup 75g","d":"Food","s":"Dried","p":5,"t":"img/s553.jpg"},{"id":"554","n":"Royco Creamy Beef Stroganoff 54g","d":"Food","s":"Dried","p":5,"t":"img/s554.jpg"},{"id":"555","n":"Civic Lightening Body Lotion 500ml","d":"Beauty","s":"Body Cream","p":25,"t":"img/s555.jpg"},{"id":"556","n":"White Secret Lightening Lotion 500ml","d":"Beauty","s":"Body Cream","p":25,"t":"img/s556.jpg","out":1},{"id":"557","n":"Fair And White Carrot Bath 1000ml","d":"Beauty","s":"Body Cream","p":30,"t":"img/s557.jpg","out":1,"f":1,"b":"img/m557.jpg"},{"id":"558","n":"Fair & White Gold Ultimate 1 shower gel 1000ml","d":"Beauty","s":"Body Cream","p":30,"t":"img/s558.jpg"},{"id":"559","n":"Fair & White Exclusive Whitenizer shower gel 1000ml 33.8oz","d":"Beauty","s":"Body Cream","p":30,"t":"img/s559.jpg"},{"id":"560","n":"Fair And White So White Brightening Shower Gel 1000ml","d":"Beauty","s":"Body Cream","p":30,"t":"img/s560.jpg"},{"id":"561","n":"Ingram'S Original Regular Camphor Cream 450ml","d":"Beauty","s":"Body Cream","p":16,"t":"img/s561.jpg","f":1,"b":"img/m561.jpg"},{"id":"562","n":"Cantu Shea Butter Leave-in Conditioning Repair Cream 453g 16oz","d":"Beauty","s":"Hair Care","p":22,"t":"img/s562.jpg"},{"id":"563","n":"Organic Baby Care Cream with Natural Cocoa Butter and Shea Butter 300g (10.58oz)","d":"Beauty","s":"Body Cream","p":12,"t":"img/s563.jpg","out":1},{"id":"564","n":"So White Hydra Sweet Cream 400ml","d":"Beauty","s":"Body Cream","p":12,"t":"img/s564.jpg","out":1},{"id":"565","n":"TAMA Scented Organic Shea Butter (sweet floral) 200g 7.05oz","d":"Beauty","s":"Body Cream","p":15,"t":"img/s565.jpg"},{"id":"566","n":"Jamaican Mango & Lime Lock And Set Syling Lotion 237mL (8oz)","d":"Beauty","s":"Hair Care","p":25,"t":"img/s566.jpg"},{"id":"568","n":"Carotone Shower Gel Unifying 500ml","d":"Beauty","s":"Hair Care","p":25,"t":"img/s568.jpg","out":1},{"id":"569","n":"Product 93","d":"Beauty","s":"Hair Care","p":25,"t":"img/s569.jpg","out":1},{"id":"570","n":"MGL Natural Pure Shea Butter 300g","d":"Beauty","s":"Body Cream","p":12,"t":"img/s570.jpg","out":1},{"id":"571","n":"Top Society Body Cream Camphor Original 500ml","d":"Beauty","s":"Body Cream","p":15,"t":"img/s571.jpg"},{"id":"572","n":"Dark and Lovely Ultra Cholesterol Conditioning Mask 250 ml","d":"Beauty","s":"Hair Care","p":15,"t":"img/s572.jpg"},{"id":"573","n":"Fair and White So White – Brightening Oil with Almond Oil 250ml","d":"Beauty","s":"Body Cream","p":22,"t":"img/s573.jpg"},{"id":"575","n":"Let's Dred Nature's Wax 120ml","d":"Beauty","s":"Hair Care","p":20,"t":"img/s575.jpg"},{"id":"576","n":"Luster's S Curl Beard Wash 4-in-1 Instantly 8 oz","d":"Beauty","s":"Hair Care","p":25,"t":"img/s576.jpg"},{"id":"592","n":"Funbact-A Triple Action Cream 30ml","d":"Beauty","s":"Body Cream","p":12,"t":"img/s592.jpg"},{"id":"598","n":"MEN'S Texture My Way Texturizing Kit Extra Virgin Olive Oil","d":"Beauty","s":"Hair Care","p":20,"t":"img/s598.jpg"},{"id":"599","n":"Dark & Lovely Relaxer Kit Regular","d":"Beauty","s":"Hair Care","p":20,"t":"img/s599.jpg"},{"id":"600","n":"Africas Best Orig Texture My Way Kit Herbal Conditioning","d":"Beauty","s":"Hair Care","p":20,"t":"img/s600.jpg"},{"id":"601","n":"Shakebar Peppermint & Hemp Oil Conditioner 8.45oz","d":"Beauty","s":"Hair Care","p":15,"t":"img/s601.jpg","out":1},{"id":"603","n":"Cantu Care for Kids Nourishing Shampoo & Conditioner & Leave-in Conditioner Set 237ml","d":"Beauty","s":"Hair Care","p":20,"t":"img/s603.jpg"},{"id":"604","n":"Cantu Hydrating Cream Conditioner 400ml","d":"Beauty","s":"Hair Care","p":25,"t":"img/s604.jpg"},{"id":"605","n":"SoftSheen Carson Sporting’ Waves Gel Pomade with Wavitrol III","d":"Beauty","s":"Hair Care","p":15,"t":"img/s605.jpg"},{"id":"606","n":"Virgin Cream Hair Growth Promoters 125g","d":"Beauty","s":"Hair Care","p":20,"t":"img/s606.jpg","f":1,"b":"img/m606.jpg"},{"id":"607","n":"ORS Olive Oil GEL Smooth and Easy Edges 2.25oz Jar","d":"Beauty","s":"Hair Care","p":15,"t":"img/s607.jpg"},{"id":"716","n":"Protea Maize Meal 1kg | 5kg | 10kg","d":"Food","s":"Dried","p":5,"t":"img/s716.jpg","to":35},{"id":"723","n":"Iwisa Maize Super Maize Meal 2kg | 5kg | 10kg","d":"Food","s":"Dried","p":10,"t":"img/s723.jpg","to":40},{"id":"745","n":"Frozen Sliced Ripe Plantain Cheeky Foods 1kg","d":"Food","s":"Frozen","p":12,"t":"img/s745.jpg","f":1,"b":"img/m745.jpg"},{"id":"747","n":"Smoked Dry Cutlets Catfish 500g","d":"Food","s":"Dried","p":18,"t":"img/s747.jpg"},{"id":"750","n":"Whole Ripe Plantain Cheeky Foods 1kg","d":"Food","s":"Frozen","p":12,"t":"img/s750.jpg"},{"id":"752","n":"Olsen Genuine Stockfish Bits 340g","d":"Food","s":"Dried","p":27,"t":"img/s752.jpg"},{"id":"754","n":"Pony Malta Malt Soft Drink Six Pack x 330ml","d":"Food","s":"Beverages","p":15,"t":"img/s754.jpg"},{"id":"756","n":"Cassava Chips Cheeky Foods 1kg","d":"Food","s":"Frozen","p":10,"t":"img/s756.jpg"},{"id":"810","n":"Just Rooibos African Tea Bags 40pk x 100g","d":"Food","s":"Beverages","p":12,"t":"img/s810.jpg"},{"id":"812","n":"Nestle Cerevita Nutritions Instant Cereal 500g","d":"Food","s":"Dried","p":17,"t":"img/s812.jpg"},{"id":"814","n":"Nayama Natural Attieke 300g","d":"Food","s":"Dried","p":10,"t":"img/s814.jpg"},{"id":"816","n":"Ketepa Pride Untagged Tea Bags 200g","d":"Food","s":"Beverages","p":20,"t":"img/s816.jpg"},{"id":"818","n":"Lipton Quality English Breakfast 200g","d":"Food","s":"Beverages","p":15,"t":"img/s818.jpg"},{"id":"821","n":"Nestle Cerevita Nutritious Instant Cereal Corn, Cocoa & Malt 500g","d":"Food","s":"Dried","p":17,"t":"img/s821.jpg"},{"id":"824","n":"Mane 'n Tail Braid Sheen Ultimate Control Conditioning Spray 355ml","d":"Beauty","s":"Hair Care","p":20,"t":"img/s824.jpg"},{"id":"826","n":"Cantu Oil Sheen Deep Conditioning Spray 382ml","d":"Beauty","s":"Hair Care","p":20,"t":"img/s826.jpg"},{"id":"828","n":"Dark & Lovely Braid Spray 250ml","d":"Beauty","s":"Hair Care","p":15,"t":"img/s828.jpg"},{"id":"830","n":"Magno Classic Original Shower Gel 550ml","d":"Beauty","s":"Body Cream","p":25,"t":"img/s830.jpg"},{"id":"833","n":"Luster's Pink Sheen Spray Special Condition & Vitamin E 458ml","d":"Beauty","s":"Hair Care","p":20,"t":"img/s833.jpg"},{"id":"835","n":"Cantu Shea Butter Sulfate-Free Hydrating Cream Conditioner 400ml","d":"Beauty","s":"Hair Care","p":20,"t":"img/s835.jpg"},{"id":"837","n":"Sulfur8 Plus Original Antidandruff Hair & Scalp Conditioner 57g","d":"Beauty","s":"Body Cream","p":20,"t":"img/s837.jpg"},{"id":"838","n":"Mera Amla Oil Shampoo 350ml","d":"Beauty","s":"Hair Care","p":20,"t":"img/s838.jpg"},{"id":"840","n":"Clear Essence Skin Beautifying Milk Maxi-Tone 10oz","d":"Beauty","s":"Body Cream","p":20,"t":"img/s840.jpg"},{"id":"845","n":"Bramwells Peanut Butter Smooth 500g","d":"Food","s":"Grocery","p":6.99,"t":"img/s845.jpg","f":1,"b":"img/s845.jpg"},{"id":"847","n":"777 Mackerel in Natural Oil Salt Added 425g","d":"Food","s":"","p":6,"t":"img/s847.jpg"},{"id":"850","n":"Palm Corned Beef 210g","d":"Food","s":"","p":6,"t":"img/s850.jpg"},{"id":"852","n":"Lucky Star Pilchards in Tomato Sauce 400g","d":"Food","s":"Grocery","p":5,"t":"img/s852.jpg"},{"id":"885","n":"Organic Tattva Groundnut Oil 1lt","d":"Food","s":"Grocery","p":15,"t":"img/s885.jpg"},{"id":"888","n":"Crosse & Blackwell Tangy Mayonnaise 750ml","d":"Food","s":"","p":10,"t":"img/s888.jpg"},{"id":"890","n":"Hax Brand Zomi Flavour Palm Oil 1lt | 2lt","d":"Food","s":"","p":15,"t":"img/s890.jpg","to":27},{"id":"893","n":"Maxi Tone Papaya Skin Whitening Herbal Soap 150g","d":"Beauty","s":"Body Cream","p":12,"t":"img/s893.jpg"},{"id":"898","n":"Original Mazoe Orange Flavoured Cordial 2lt","d":"Food","s":"Beverages","p":20,"t":"img/s898.jpg"},{"id":"900","n":"Indomie Instant Noodles Chicken Flavor 70g","d":"Food","s":"Dried","p":2.5,"t":"img/s900.jpg"},{"id":"902","n":"Bitter Kola (Garcinia kola) 3g","d":"Food","s":"Fresh","p":2,"t":"img/s902.jpg"},{"id":"905","n":"KIPS Bacon Flavoured Crackers 200g","d":"Food","s":"","p":8,"t":"img/s905.jpg"},{"id":"906","n":"Robertsons Steak & Chops Spice 75g","d":"Food","s":"","p":5,"t":"img/s906.jpg"},{"id":"909","n":"Robertsons Portuguese Chicken Seasoning 75g","d":"Food","s":"","p":5,"t":"img/s909.jpg"},{"id":"911","n":"Robertsons Chicken Spice 84g","d":"Food","s":"","p":5,"t":"img/s911.jpg"},{"id":"913","n":"Nestlé Nido Instant Full Cream Milk Powder 400g | 900g","d":"Food","s":"Beverages","p":20,"t":"img/s913.jpg","to":30},{"id":"915","n":"Remano Tomato Paste 500g","d":"Food","s":"","p":5,"t":"img/s915.jpg"},{"id":"917","n":"Neat Fresh Palm Fruit Extract 800g","d":"Food","s":"Grocery","p":12,"t":"img/s917.jpg"},{"id":"919","n":"Ducros Dried Thyme 10g","d":"Food","s":"Herbs and Spices","p":5,"t":"img/s919.jpg"},{"id":"921","n":"Nkulenu's Ghana's Original Palm Soup Base 780g","d":"Food","s":"","p":12,"t":"img/s921.jpg"},{"id":"923","n":"Tag King Basmati Golden Parboiled Rice 5kg | 10kg | 20kg","d":"Food","s":"Dried","p":18,"t":"img/s923.jpg","to":65},{"id":"925","n":"White Tiger AAA Basmati Rice 5kg | 10kg","d":"Food","s":"Dried","p":12,"t":"img/s925.jpg","to":20},{"id":"927","n":"Monati Super Mabela Pure Grain Sorghum 2kg","d":"Food","s":"Dried","p":17,"t":"img/s927.jpg"},{"id":"929","n":"Hyper Malt Non Alcoholic Drink","d":"Food","s":"Beverages","p":15,"t":"img/s929.jpg","to":55},{"id":"934","n":"Clover Tropika Mango & Peach Juice 1lt","d":"Food","s":"Beverages","p":6.99,"t":"img/s934.jpg"},{"id":"940","n":"Vaseline Original Protection Jelly 250ml","d":"Beauty","s":"Body Cream","p":20,"t":"img/s940.jpg"},{"id":"942","n":"Rubee Beauty Magic Hand & Body Lotion 473ml","d":"Beauty","s":"Body Cream","p":20,"t":"img/s942.jpg"},{"id":"944","n":"Shakebar Peppermint & Hemp Oil Conditioner 8.45oz","d":"Beauty","s":"Hair Care","p":15,"t":"img/s944.jpg"},{"id":"946","n":"Blue Magic Coconut Oil Hair Conditioner 12oz","d":"Beauty","s":"Hair Care","p":15,"t":"img/s946.jpg"},{"id":"948","n":"Blue Magic Originals Castor Oil Hair & Scalp Conditioner 12oz","d":"Beauty","s":"Hair Care","p":15,"t":"img/s948.jpg"},{"id":"950","n":"Movit Hair Food with Avocado Oil 425g","d":"Beauty","s":"Hair Care","p":25,"t":"img/s950.jpg"},{"id":"952","n":"PIMENT Doux Classic Lightening Body Milk 250ml | 300ml","d":"Food","s":"","p":25,"t":"img/s952.jpg","to":30,"out":1},{"id":"956","n":"H20 Jours Lightening Cream with Carrot & Apricot 300g","d":"Beauty","s":"Body Cream","p":15,"t":"img/s956.jpg"},{"id":"958","n":"Ben's Original Long Grain Parboiled Rice 11.3kg","d":"Food","s":"Dried","p":70,"t":"img/s958.jpg","out":1},{"id":"960","n":"Coca - Cola Classic Soft Drink Can 6 Pack x 375ml","d":"Food","s":"Beverages","p":10,"t":"img/s960.jpg","out":1},{"id":"968","n":"Maggi Star Crayfish Cubes Seasoning 60 x 10g","d":"Food","s":"","p":20,"t":"img/s968.jpg"},{"id":"970","n":"Jumbo Crevette Shrimp Stock Cube 48 x 10g","d":"Food","s":"","p":15,"t":"img/s970.jpg"},{"id":"972","n":"Jumbo Original Stock Cube 48 x 10g","d":"Food","s":"","p":15,"t":"img/s972.jpg"},{"id":"974","n":"Frozen Basa Sliced Fish 1kg","d":"Food","s":"Frozen","p":12,"t":"img/s974.jpg"},{"id":"976","n":"Frozen Red Tilapia Steak Fish 1kg","d":"Food","s":"Frozen","p":15,"t":"img/s976.jpg","out":1,"f":1,"b":"img/m976.jpg"},{"id":"979","n":"Aushin Frozen Raw Prawns Meat 1kg","d":"Food","s":"Frozen","p":27,"t":"img/s979.jpg"},{"id":"985","n":"Green Plantain 1kg","d":"Food","s":"Fresh","p":14,"t":"img/s985.jpg","out":1},{"id":"987","n":"Freshly Ripe Plantain 1kg","d":"Food","s":"Fresh","p":13,"t":"img/s987.jpg","out":1},{"id":"991","n":"Fresh Yam 1kg","d":"Food","s":"Fresh","p":25,"t":"img/s991.jpg","out":1},{"id":"993","n":"Obi Abata (kola nut) 2 pcs Pack x 25g","d":"Food","s":"Fresh","p":10,"t":"img/s993.jpg","out":1},{"id":"995","n":"Atare (Alligator Pepper) S | M | L","d":"Food","s":"Fresh","p":10,"t":"img/s995.jpg","to":20,"out":1},{"id":"997","n":"Koin-Koin Ibile (Local Sponge) 3 pcs Pack x 5g","d":"Beauty","s":"Body Cream","p":10,"t":"img/s997.jpg"}];
+var SITE = 'https://www.no1africanchoice.com.au';
+var DEPTS = ['Food','Fashion','Beauty'];
+var state = { d:'All', s:'', q:'', shown:20 };
+var CART = '<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>';
+
+function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+function money(v){ return '$'+v.toFixed(2); }
+function link(p){ return SITE + '/?s=' + encodeURIComponent(p.n) + '&post_type=product'; }
+function nice(s){ return s.replace('Mens','Men’s'); }
+function bigImg(p){ return p.b||p.t; }
+var feats = DATA.filter(function(p){return p.f});
+function featOf(d){ return feats.filter(function(p){return p.d===d}); }
+function subsOf(d){ var m={}; DATA.forEach(function(p){ if(p.d===d && p.s) m[p.s]=(m[p.s]||0)+1; }); return m; }
+function countOf(d){ return DATA.filter(function(p){return p.d===d}).length; }
+
+function card(p, big, badge){
+  var c = el('article','card'+(p.out?' out':''));
+  var pic = el('a','pic'); pic.href='#'; pic.setAttribute('aria-label','View '+p.n); pic.addEventListener('click', function(e){ e.preventDefault(); openProduct(p); });
+  var img = el('img'); img.src = big && p.b ? p.b : p.t; img.alt = p.n; img.loading='lazy'; img.decoding='async'; img.width = 300; img.height = 300; pic.appendChild(img); c.appendChild(pic);
+  if(p.out) c.appendChild(el('span','badge out','Out of stock'));
+  else if(p.sale) c.appendChild(el('span','badge','Sale'));
+  else if(badge) c.appendChild(el('span','badge',badge));
+  var t = el('div','txt');
+  var h = el('h3',null,p.n); h.style.cursor='pointer'; h.addEventListener('click', function(){ openProduct(p); }); t.appendChild(h);
+  t.appendChild(el('span','sub', p.s ? nice(p.s) : p.d));
+  var row = el('div','row'), pr = el('div','price');
+  if(p.p!=null){
+    if(p.to){ pr.appendChild(el('small',null,'From')); pr.appendChild(document.createTextNode(money(p.p))); }
+    else if(p.sale){ pr.appendChild(document.createTextNode(money(p.sale))); pr.appendChild(el('s',null,money(p.p))); }
+    else pr.appendChild(document.createTextNode(money(p.p)));
+  }
+  row.appendChild(pr);
+  var v = el('a','cart'); v.href='#'; v.addEventListener('click', function(e){ e.preventDefault(); addToCart(p); }); v.setAttribute('aria-label','Add '+p.n+' to cart'); v.innerHTML = CART; row.appendChild(v);
+  t.appendChild(row); c.appendChild(t); return c;
+}
+
+var cartN = 0, toastT = null;
+function toast(msg){ var t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove('show'); }, 2600); }
+function addToCart(p){
+  cartN++; var c = document.getElementById('cartcount'); c.textContent = cartN; c.hidden = false; c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
+  toast('Added to cart: '+p.n);
+}
+var modal = document.getElementById('modal'), current = null, lastFocus = null;
+function openProduct(p){
+  current = p; lastFocus = document.activeElement;
+  document.getElementById('m-img').src = p.b || p.t; document.getElementById('m-img').alt = p.n;
+  document.getElementById('m-sub').textContent = p.s ? nice(p.s) : p.d;
+  document.getElementById('m-title').textContent = p.n;
+  var pr = document.getElementById('m-price'); pr.textContent = '';
+  if(p.p!=null){
+    if(p.to) pr.textContent = 'From '+money(p.p);
+    else if(p.sale){ pr.appendChild(document.createTextNode(money(p.sale))); pr.appendChild(el('s',null,money(p.p))); }
+    else pr.textContent = money(p.p);
+  }
+  document.getElementById('m-note').textContent = p.out ? 'Currently out of stock.' : (p.to ? 'Several sizes available. Choose your size at checkout.' : '');
+  var add = document.getElementById('m-add'); add.disabled = !!p.out; add.style.opacity = p.out ? .5 : 1;
+  modal.hidden = false; document.getElementById('mclose').focus();
+}
+function closeProduct(){ modal.hidden = true; if(lastFocus) lastFocus.focus(); }
+document.getElementById('mclose').addEventListener('click', closeProduct);
+modal.addEventListener('click', function(e){ if(e.target===modal) closeProduct(); });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !modal.hidden) closeProduct(); });
+document.getElementById('m-add').addEventListener('click', function(){ if(current) addToCart(current); });
+document.getElementById('cartlink').addEventListener('click', function(e){ e.preventDefault(); toast(cartN ? 'Your cart has '+cartN+' item'+(cartN>1?'s':'')+'. Checkout works when the site goes live.' : 'Your cart is empty.'); });
+document.querySelectorAll('[data-soon]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); toast(a.getAttribute('data-soon')); }); });
+document.getElementById('flogo').src = document.querySelector('.logo').src;
+
+/* hero banner: two photos, switching every 2 minutes */
+(function(){
+  var EVERY = 120000;
+  var slides = document.querySelectorAll('.hslide'), dots = document.getElementById('hdots'), hero = document.getElementById('hero');
+  var cur = 0, timer = null, btns = [];
+  slides.forEach(function(sl, n){
+    var b = el('button'); b.type='button'; b.setAttribute('aria-label','Show banner '+(n+1));
+    b.addEventListener('click', function(){ show(n); restart(); }); dots.appendChild(b); btns.push(b);
+  });
+  function show(n){
+    cur = n;
+    slides.forEach(function(sl,k){ sl.classList.toggle('on', k===n); });
+    btns.forEach(function(b,k){ if(k===n) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current'); });
+  }
+  function start(){ if(timer || slides.length<2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; timer = setInterval(function(){ show((cur+1)%slides.length); }, EVERY); }
+  function stop(){ clearInterval(timer); timer = null; }
+  function restart(){ stop(); start(); }
+  document.addEventListener('visibilitychange', function(){ if(document.hidden) stop(); else start(); });
+  window.addEventListener('load', function(){ slides.forEach(function(sl){ var b = sl.getAttribute('data-bg'); if(b) sl.style.backgroundImage = 'url('+b+')'; }); });
+  show(0); start();
+})();
+
+/* department tiles with blended product photos */
+(function(){
+  var copy = {Food:'Fufu, rice, dried fish, seasonings and drinks.', Fashion:'Tailored menswear for every occasion.', Beauty:'Hair care, body cream and glow.'};
+  var box = document.getElementById('tiles');
+  DEPTS.forEach(function(d){
+    var t = el('div','tile '+d.toLowerCase());
+    t.appendChild(el('h3',null,d)); t.appendChild(el('p',null,copy[d]));
+    var a = el('a','btn sm','Shop '+d+' →'); a.href='#catalogue';
+    a.addEventListener('click', function(e){ e.preventDefault(); setFilter(d,''); scrollToCat(); });
+    t.appendChild(a);
+    var sh = el('div','shots'); var f = featOf(d);
+    (d==='Fashion' ? [f[0],f[1],f[2]] : d==='Food' ? [f[1],f[0],f[3]] : [f[1],f[0],f[2]]).forEach(function(p){ if(!p) return; var im=el('img'); im.src=bigImg(p); im.alt=''; sh.appendChild(im); });
+    t.appendChild(sh); box.appendChild(t);
+  });
+})();
+
+/* featured collections: 4 picks */
+(function(){
+  var F=featOf('Food'), Fa=featOf('Fashion'), B=featOf('Beauty');
+  var pick = [F[0],Fa[0],B[0],F[2]].filter(Boolean);
+  var g = document.getElementById('bestgrid');
+  pick.forEach(function(p){ g.appendChild(card(p,true,'Popular')); });
+})();
+
+/* promo banners */
+(function(){
+  var F=featOf('Food'), Fa=featOf('Fashion'), B=featOf('Beauty');
+  var items = [
+    {c:'a', e:'Taste of home', t:'Discover our food range', p:'Staples, spices and drinks for every kitchen.', d:'Food', img:F[3]},
+    {c:'b', e:'Tailored fashion', t:'Men’s sets and agbada', p:'Embroidered tailored sets in sizes S to 3XL.', d:'Fashion', img:Fa[2]},
+    {c:'c', e:'Hair and body', t:'Glow naturally', p:'Hair care and body cream you can count on.', d:'Beauty', img:B[3]}
+  ];
+  var box = document.getElementById('promos');
+  items.forEach(function(x){
+    var d = el('div','promo '+x.c);
+    d.appendChild(el('span','eyebrow',x.e)); d.appendChild(el('h3',null,x.t)); d.appendChild(el('p',null,x.p));
+    var a = el('a','btn sm','Shop '+x.d+' →'); a.href='#catalogue';
+    a.addEventListener('click', function(e){ e.preventDefault(); setFilter(x.d,''); scrollToCat(); });
+    d.appendChild(a);
+    if(x.img){ var w=el('div','pimg'); var im=el('img'); im.src=bigImg(x.img); im.alt=''; w.appendChild(im); d.appendChild(w); }
+    box.appendChild(d);
+  });
+})();
+
+/* catalogue */
+function chip(label, pressed, fn, cls){
+  var b = el('button','chip'+(cls?' '+cls:''),label); b.type='button'; b.setAttribute('aria-pressed', pressed?'true':'false');
+  b.addEventListener('click', fn); return b;
+}
+function filtered(){
+  var q = state.q.trim().toLowerCase();
+  return DATA.filter(function(p){
+    if(state.d!=='All' && p.d!==state.d) return false;
+    if(state.s && p.s!==state.s) return false;
+    if(q && p.n.toLowerCase().indexOf(q)<0) return false;
+    return true;
+  });
+}
+function setFilter(d,s){ state.d=d; state.s=s; state.q=''; state.shown=20; document.getElementById('q-top').value=''; go(pageOf(d), true, true); }
+function scrollToCat(){ go(pageOf(state.d), true); }
+function render(){
+  var HEAD = {All:['Shop','Browse all '+DATA.length+' products. Filter by department and category, or search by name.'],
+    Food:['Food','Fufu, rice, dried fish, seasonings and drinks.'], Fashion:['Fashion','Tailored menswear for every occasion.'], Beauty:['Beauty','Hair care, body cream and glow.']};
+  var hd = HEAD[state.d] || HEAD.All;
+  document.getElementById('shop-title').textContent = hd[0]; document.getElementById('crumb').textContent = hd[0]; document.getElementById('shop-sub').textContent = hd[1];
+  var dc = document.getElementById('dchips'); dc.textContent='';
+  ['All'].concat(DEPTS).forEach(function(d){
+    dc.appendChild(chip(d==='All'?'All ('+DATA.length+')':d+' ('+countOf(d)+')', state.d===d, function(){ setFilter(d,''); }));
+  });
+  var sc = document.getElementById('schips'); sc.textContent='';
+  if(state.d!=='All'){
+    var subs = subsOf(state.d), keys = Object.keys(subs);
+    if(keys.length){
+      sc.appendChild(chip('Everything in '+state.d, !state.s, function(){ setFilter(state.d,''); },'sub'));
+      keys.forEach(function(s){ sc.appendChild(chip(nice(s)+' ('+subs[s]+')', state.s===s, function(){ setFilter(state.d,s); },'sub')); });
+    }
+  }
+  var list = filtered(), box = document.getElementById('list'); box.textContent='';
+  list.slice(0,state.shown).forEach(function(p){ box.appendChild(card(p,false)); });
+  if(!list.length) box.appendChild(el('div','empty','No products match that search. Try a shorter word.'));
+  document.getElementById('status').textContent = 'Showing '+Math.min(state.shown,list.length)+' of '+list.length+' products';
+  document.getElementById('more').hidden = list.length<=state.shown;
+  if(window.scanReveal) scanReveal(box);
+}
+document.getElementById('more').addEventListener('click', function(){ state.shown+=20; render(); });
+
+document.querySelectorAll('[data-dept]').forEach(function(a){
+  a.addEventListener('click', function(e){ e.preventDefault(); setFilter(a.getAttribute('data-dept'),''); scrollToCat(); });
+});
+document.getElementById('topsearch').addEventListener('submit', function(e){
+  e.preventDefault(); var v = document.getElementById('q-top').value;
+  state.d='All'; state.s=''; state.q=v; state.shown=20; render(); scrollToCat();
+});
+document.getElementById('nl').addEventListener('submit', function(e){
+  e.preventDefault();
+  document.getElementById('nl-msg').textContent = 'Newsletter signup connects when the site goes live.';
+});
+render();
+
+/* pages: each section of the site has its own address (#shop, #food, #about ...) */
+var PAGES = ['home','shop','food','fashion','beauty','about','contact'], curPage = null;
+function pageOf(d){ return d==='All' ? 'shop' : d.toLowerCase(); }
+function go(page, keep, noscroll){
+  if(PAGES.indexOf(page)<0) page='home';
+  var fam = ['shop','food','fashion','beauty'].indexOf(page)>-1;
+  if(fam){
+    if(!keep){ state.d = {shop:'All',food:'Food',fashion:'Fashion',beauty:'Beauty'}[page]; state.s=''; state.q=''; state.shown=20; document.getElementById('q-top').value=''; }
+    render();
+  }
+  document.getElementById('page-home').hidden = page!=='home';
+  document.getElementById('page-shop').hidden = !fam;
+  document.getElementById('page-about').hidden = page!=='about';
+  document.getElementById('page-contact').hidden = page!=='contact';
+  curPage = page;
+  if(!noscroll){ var pg = document.getElementById(fam ? 'page-shop' : 'page-'+page); pg.classList.remove('page-in'); void pg.offsetWidth; pg.classList.add('page-in'); }
+  document.querySelectorAll('nav a[data-route]').forEach(function(a){ if(a.getAttribute('data-route')===page) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  try{ if(location.hash!=='#'+page) location.hash = page; }catch(e){}
+  if(!noscroll) window.scrollTo(0,0);
+  if(window.scanReveal) scanReveal(document);
+}
+document.querySelectorAll('[data-route]').forEach(function(a){
+  a.addEventListener('click', function(e){ e.preventDefault(); go(a.getAttribute('data-route')); });
+});
+window.addEventListener('hashchange', function(){ var h = location.hash.slice(1); if(PAGES.indexOf(h)>-1 && h!==curPage) go(h); });
+document.getElementById('cform').addEventListener('submit', function(e){ e.preventDefault(); toast('The message form connects when the site goes live.'); });
+(function(){
+  var bar = document.querySelector('.bar'), mb = document.getElementById('menubtn'), sb = document.getElementById('searchbtn');
+  mb.addEventListener('click', function(){ var o = bar.classList.toggle('menuopen'); mb.setAttribute('aria-expanded', o); });
+  sb.addEventListener('click', function(){ var o = bar.classList.toggle('searching'); sb.setAttribute('aria-expanded', o); if(o) document.getElementById('q-top').focus(); });
+  document.querySelectorAll('nav a').forEach(function(a){ a.addEventListener('click', function(){ bar.classList.remove('menuopen'); mb.setAttribute('aria-expanded','false'); }); });
+  document.getElementById('topsearch').addEventListener('submit', function(){ bar.classList.remove('searching'); });
+})();
+(function(){ var h = (location.hash||'').slice(1); go(PAGES.indexOf(h)>-1 ? h : 'home', false, true); })();
+
+/* scroll reveal: things below the first screen rise into place as they come into view */
+(function(){
+  if(!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.sechead,.tile,.trust li,.cat,.promo,.card,.catgroup h3,.minis a,.info,.cform,.roles,.prose p,.mapcard';
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var t = e.target; t.classList.add('in'); io.unobserve(t);
+      setTimeout(function(){ t.classList.remove('rv','in'); t.style.removeProperty('--d'); }, 1000);
+    });
+  }, {threshold:.08, rootMargin:'0px 0px -4% 0px'});
+  window.scanReveal = function(root){
+    root.querySelectorAll(SEL).forEach(function(n){
+      if(n.__rv) return;
+      var r = n.getBoundingClientRect();
+      if(r.top < window.innerHeight || (!r.width && !r.height)) return;
+      n.__rv = 1;
+      var i = Array.prototype.indexOf.call(n.parentNode.children, n);
+      n.style.setProperty('--d', Math.min(i,5)*70+'ms');
+      n.classList.add('rv'); io.observe(n);
+    });
+  };
+  scanReveal(document);
+})();
+</script>

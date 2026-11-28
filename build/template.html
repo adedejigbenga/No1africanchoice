@@ -1,4 +1,5 @@
 <meta charset="utf-8">
+<link rel="preload" as="image" href="img/hero1.jpg" fetchpriority="high">
 <title>No. 1 African Choice</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,6 +13,12 @@
   --font-body:"Figtree","Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:90px}
+a,button,input,select,textarea{touch-action:manipulation}
+@media (min-width:1700px){.wrap{max-width:1360px}.script{right:max(20px,calc((100vw - 1360px)/2 + 20px))}}
+@media (hover:none){.card:hover,.btn:hover,.tile:hover,.promo:hover,.minis a:hover{transform:none;box-shadow:none}.card:hover .pic img,.tile:hover .shots img,.cat:hover .ring{transform:none}}
+@media (pointer:coarse){.chip{min-height:44px}.chip.sub{min-height:40px}.icons a,.icons button{width:46px;height:46px}.hdots button{width:12px;height:12px}.hdots button[aria-current="true"]{width:32px}}
+@media (max-width:360px){.wrap{padding-inline:14px}.hero h1{font-size:2.2rem}.btn{padding:13px 22px}}
 body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--font-body)}
 h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance;letter-spacing:-.005em;font-weight:700}
 p{margin:0}
@@ -337,7 +344,7 @@ footer .blurb{opacity:.85;font-size:.88rem;margin-top:14px;max-width:26ch}
 <div id="page-home">
   <div class="hero" id="hero">
     <div class="hslide on" style="background-image:url(__HERO__)"></div>
-    <div class="hslide" style="background-image:url(__HERO2__)"></div>
+    <div class="hslide" data-bg="__HERO2__"></div>
     <div class="hdots" id="hdots" role="group" aria-label="Banner pictures"></div>
     <div class="script" aria-hidden="true">Good food,<br>good style,<br>good days.</div>
     <div class="wrap">
@@ -361,21 +368,15 @@ footer .blurb{opacity:.85;font-size:.88rem;margin-top:14px;max-width:26ch}
     <div class="wrap">
       <div class="sechead">
         <div><h2>Shop by Category</h2><p>Everything you love for a more beautiful life, in one place.</p></div>
-        <a class="all" href="#categories">View all categories &rarr;</a>
+        <a class="all" href="#shop" data-route="shop">View all products &rarr;</a>
       </div>
       <div class="glassbed"><div class="tiles" id="tiles"></div></div>
     </div>
   </section>
 
   
-  <section id="categories">
-    <div class="wrap">
-      <div class="sechead" style="justify-content:center;text-align:center"><div><h2>Browse Every Category</h2><p>Tap a category to see its products.</p></div></div>
-      <div id="cats"></div>
-    </div>
-  </section>
-
-  <section style="padding-top:0">
+  
+  <section style="padding-top:48px">
     <div class="wrap">
       <div class="sechead">
         <div><h2>Featured Collections</h2><p>Popular picks from our food, fashion and beauty shelves.</p></div>
@@ -566,7 +567,7 @@ function countOf(d){ return DATA.filter(function(p){return p.d===d}).length; }
 function card(p, big, badge){
   var c = el('article','card'+(p.out?' out':''));
   var pic = el('a','pic'); pic.href='#'; pic.setAttribute('aria-label','View '+p.n); pic.addEventListener('click', function(e){ e.preventDefault(); openProduct(p); });
-  var img = el('img'); img.src = big && p.b ? p.b : p.t; img.alt = p.n; img.loading='lazy'; pic.appendChild(img); c.appendChild(pic);
+  var img = el('img'); img.src = big && p.b ? p.b : p.t; img.alt = p.n; img.loading='lazy'; img.decoding='async'; img.width = 300; img.height = 300; pic.appendChild(img); c.appendChild(pic);
   if(p.out) c.appendChild(el('span','badge out','Out of stock'));
   else if(p.sale) c.appendChild(el('span','badge','Sale'));
   else if(badge) c.appendChild(el('span','badge',badge));
@@ -633,6 +634,7 @@ document.getElementById('flogo').src = document.querySelector('.logo').src;
   function stop(){ clearInterval(timer); timer = null; }
   function restart(){ stop(); start(); }
   document.addEventListener('visibilitychange', function(){ if(document.hidden) stop(); else start(); });
+  window.addEventListener('load', function(){ slides.forEach(function(sl){ var b = sl.getAttribute('data-bg'); if(b) sl.style.backgroundImage = 'url('+b+')'; }); });
   show(0); start();
 })();
 
@@ -649,47 +651,6 @@ document.getElementById('flogo').src = document.querySelector('.logo').src;
     var sh = el('div','shots'); var f = featOf(d);
     (d==='Fashion' ? [f[0],f[1],f[2]] : d==='Food' ? [f[1],f[0],f[3]] : [f[1],f[0],f[2]]).forEach(function(p){ if(!p) return; var im=el('img'); im.src=bigImg(p); im.alt=''; sh.appendChild(im); });
     t.appendChild(sh); box.appendChild(t);
-  });
-})();
-
-/* category circles: every category from the live shop, grouped by department */
-(function(){
-  var ICON = {
-    fabric:'<path d="M6 7h12v10H6z"/><path d="M6 7a3 3 0 010 10M10 7v10"/>',
-    head:'<path d="M5 14a7 7 0 0114 0v3H5z"/><path d="M9 17l-2 4M15 17l2 4"/>',
-    dress:'<path d="M9 3l3 3 3-3 1 6-2 3 4 9H7l4-9-2-3z"/>',
-    shoe:'<path d="M3 16v-4l5-1 3 3h6c2 0 4 1 4 3v2H3z"/>',
-    bag:'<path d="M5 9h14l-1 11H6z"/><path d="M9 9V7a3 3 0 016 0v2"/>',
-    acc:'<circle cx="12" cy="14" r="5"/><path d="M9 4h6l-1 5h-4z"/>',
-    make:'<path d="M9 21V11h6v10zM10 11V6l4-3v8"/>',
-    jewel:'<circle cx="12" cy="15" r="5"/><path d="M9 6l3-3 3 3-3 3z"/>'
-  };
-  var ILLUS = {"fabric":"<svg class=\"il\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect x=\"16\" y=\"10\" width=\"32\" height=\"16\" rx=\"3\" fill=\"#1F4A2E\"/><ellipse cx=\"48\" cy=\"18\" rx=\"5\" ry=\"8\" fill=\"#F4E6CC\"/><rect x=\"10\" y=\"24\" width=\"36\" height=\"28\" rx=\"3\" fill=\"#B4532D\"/><ellipse cx=\"46\" cy=\"38\" rx=\"7\" ry=\"14\" fill=\"#1F4A2E\"/><ellipse cx=\"46\" cy=\"38\" rx=\"3\" ry=\"6\" fill=\"#F4E6CC\"/><path d=\"M10 33h36M10 42h36\" stroke=\"#F4E6CC\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/></svg>","head":"<svg class=\"il\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M10 46c0-15 9-26 22-26s22 11 22 26z\" fill=\"#B4532D\"/><path d=\"M14 41c10-6 26-6 36 0M19 32c8-5 18-5 26 0\" stroke=\"#F4E6CC\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M32 21c-4-11-15-11-15-5s9 8 15 5zM32 21c4-11 15-11 15-5s-9 8-15 5z\" fill=\"#1F4A2E\"/><circle cx=\"32\" cy=\"21\" r=\"4\" fill=\"#F4E6CC\"/><rect x=\"8\" y=\"46\" width=\"48\" height=\"7\" rx=\"3.5\" fill=\"#1F4A2E\"/></svg>","dress":"<svg class=\"il\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M22 8l10 9 10-9 3 15-7 5 10 28H16l10-28-7-5z\" fill=\"#B4532D\"/><path d=\"M25 29h14\" stroke=\"#1F4A2E\" stroke-width=\"4\"/><circle cx=\"24\" cy=\"42\" r=\"2\" fill=\"#F4E6CC\"/><circle cx=\"32\" cy=\"48\" r=\"2\" fill=\"#F4E6CC\"/><circle cx=\"40\" cy=\"42\" r=\"2\" fill=\"#F4E6CC\"/><circle cx=\"32\" cy=\"38\" r=\"2\" fill=\"#F4E6CC\"/></svg>","shoe":"<svg class=\"il\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M8 40c6 0 10-4 14-12l8 6c4 2 10 3 18 3 6 0 8 4 8 8v3H8z\" fill=\"#1F4A2E\"/><rect x=\"8\" y=\"46\" width=\"48\" height=\"6\" rx=\"3\" fill=\"#F4E6CC\"/><path d=\"M22 28l-3-6\" stroke=\"#B4532D\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M30 34l6 4M38 36l5 3\" stroke=\"#F4E6CC\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>","bag":"<svg class=\"il\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M22 26c0-15 20-15 20 0\" stroke=\"#1F4A2E\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M12 24h40l5 31H7z\" fill=\"#B4532D\"/><rect x=\"26\" y=\"31\" width=\"12\" height=\"9\" rx=\"2\" fill=\"#F4E6CC\"/><path d=\"M12 24h40\" stroke=\"#1F4A2E\" stroke-width=\"3\"/></svg>","acc":"<svg class=\"il\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><circle cx=\"19\" cy=\"35\" r=\"11\" fill=\"#1F4A2E\" stroke=\"#B4532D\" stroke-width=\"3\"/><circle cx=\"45\" cy=\"35\" r=\"11\" fill=\"#1F4A2E\" stroke=\"#B4532D\" stroke-width=\"3\"/><path d=\"M30 33c1.5-3 3.5-3 4 0\" stroke=\"#B4532D\" stroke-width=\"3\" fill=\"none\"/><path d=\"M9 32L5 23M55 32l4-9\" stroke=\"#B4532D\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"31\" r=\"3\" fill=\"#F4E6CC\" opacity=\".55\"/><circle cx=\"41\" cy=\"31\" r=\"3\" fill=\"#F4E6CC\" opacity=\".55\"/></svg>","make":"<svg class=\"il\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect x=\"21\" y=\"37\" width=\"22\" height=\"20\" rx=\"3\" fill=\"#B4532D\"/><rect x=\"23\" y=\"28\" width=\"18\" height=\"10\" fill=\"#1F4A2E\"/><path d=\"M25 28V13l14 7v8z\" fill=\"#B4532D\"/><path d=\"M21 44h22\" stroke=\"#F4E6CC\" stroke-width=\"2\"/></svg>","jewel":"<svg class=\"il\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M10 10c0 23 9 34 22 34s22-11 22-34\" stroke=\"#B4532D\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M23 50l9-7 9 7-9 12z\" fill=\"#1F4A2E\"/><path d=\"M23 50l9-7 9 7z\" fill=\"#F4E6CC\"/><circle cx=\"32\" cy=\"44\" r=\"2\" fill=\"#B4532D\"/></svg>"};
-  var GROUPS = [
-    {d:'Food', url:'/product-category/food/', items:[['Dried','Dried'],['Frozen','Frozen'],['Fresh','Fresh'],['Grocery','Grocery'],['Herbs and Spices','Herbs & Spices'],['Beverages','Beverages']]},
-    {d:'Fashion', url:'/product-category/fashion/', items:[[null,'Fabric Materials','fabric'],[null,'Head Ties','head'],[null,'Ladies Fashion','dress'],['Mens Fashion','Men’s Fashion'],[null,'Shoes','shoe'],[null,'Handbags','bag'],[null,'Accessories','acc']]},
-    {d:'Beauty', url:'/product-category/beauty/', items:[[null,'Makeup','make'],[null,'Jewellery','jewel'],['Body Cream','Body Care'],['Hair Care','Hair Care']]}
-  ];
-  var box = document.getElementById('cats');
-  GROUPS.forEach(function(g){
-    var grp = el('div','catgroup'); grp.appendChild(el('h3',null,g.d));
-    var row = el('div','cats');
-    g.items.forEach(function(x){
-      var key = x[0], label = x[1], n = key ? DATA.filter(function(q){return q.d===g.d&&q.s===key}) : [];
-      var node;
-      if(n.length){
-        var p = n.filter(function(q){return !q.out})[0] || n[0];
-        node = el('button','cat'); node.type='button';
-        var ring = el('span','ring'); var im = el('img'); im.src = p.t; im.alt=''; ring.appendChild(im); node.appendChild(ring);
-        node.addEventListener('click', function(){ setFilter(g.d,key); scrollToCat(); });
-      } else {
-        node = el('button','cat ext'); node.type='button'; node.addEventListener('click', function(){ toast(label+' products will show here once they are added to the shop.'); });
-        var r2 = el('span','ring'); r2.innerHTML = ILLUS[x[2]]||ILLUS.bag; node.appendChild(r2);
-      }
-      node.appendChild(document.createTextNode(label));
-      row.appendChild(node);
-    });
-    grp.appendChild(row); box.appendChild(grp);
   });
 })();
 

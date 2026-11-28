@@ -84,15 +84,27 @@ const wanted = [/glucose/i, /olekoko/i, /plantain/i, /peanut butter/i, /margarin
   });
   fs.writeFileSync(path.join(dir, 'imgcache.json'), JSON.stringify(cache));
 
+  // write images to ../img and point the page at them (keeps the page small and lets the browser lazy-load)
+  const imgDir = path.join(dir, '..', 'img');
+  fs.rmSync(imgDir, { recursive: true, force: true }); fs.mkdirSync(imgDir, { recursive: true });
+  const save = (name, uri) => { fs.writeFileSync(path.join(imgDir, name), Buffer.from(uri.split(',')[1], 'base64')); return 'img/' + name; };
+  products.forEach(p => {
+    if (!p.t) return;
+    p.t = save('s' + p.id + '.jpg', p.t);
+    if (p.f && p.b) p.b = save('m' + p.id + '.jpg', p.b);
+  });
+  fs.copyFileSync(path.join(dir, 'logo.jpg'), path.join(imgDir, 'logo.jpg'));
+  fs.copyFileSync(path.join(dir, 'hero.jpg'), path.join(imgDir, 'hero1.jpg'));
+  fs.copyFileSync(path.join(dir, 'hero2.jpg'), path.join(imgDir, 'hero2.jpg'));
+
   const data = products.filter(p => p.t).map(p => {
     const o = { id: p.id, n: p.n, d: p.d, s: p.s, p: p.p, t: p.t };
     if (p.to) o.to = p.to; if (p.sale) o.sale = p.sale; if (p.out) o.out = 1; if (p.f) { o.f = 1; o.b = p.b || p.t; if (p.hero) o.h = p.h || p.b || p.t; }
     return o;
   });
-  const logo = 'data:image/jpeg;base64,' + fs.readFileSync(path.join(dir, 'logo.jpg')).toString('base64');
   const tpl = fs.readFileSync(path.join(dir, 'template.html'), 'utf8');
   const json = JSON.stringify(data).replace(/</g, '\\u003c');
-  fs.writeFileSync(path.join(dir, '..', 'redesign.html'), tpl.replace('__LOGO__', logo).replace('__HERO2__', 'data:image/jpeg;base64,' + fs.readFileSync(path.join(dir, 'hero2.jpg')).toString('base64')).replace('__HERO__', 'data:image/jpeg;base64,' + fs.readFileSync(path.join(dir, 'hero.jpg')).toString('base64')).replace('/*__DATA__*/[]', json));
+  fs.writeFileSync(path.join(dir, '..', 'redesign.html'), tpl.replace(/__LOGO__/g, 'img/logo.jpg').replace(/__HERO2__/g, 'img/hero2.jpg').replace(/__HERO__/g, 'img/hero1.jpg').replace('/*__DATA__*/[]', json));
   const kb = Math.round(fs.statSync(path.join(dir, '..', 'redesign.html')).size / 1024);
-  console.log('products', data.length, 'of', products.length, 'featured', featured.length, 'file KB', kb);
+  console.log('products', data.length, 'of', products.length, 'featured', featured.length, 'page KB', kb, 'image files', fs.readdirSync(imgDir).length);
 })();

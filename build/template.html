@@ -366,6 +366,10 @@ section{padding-block:64px}.sechead{margin-bottom:24px}.sechead h2{font-size:cla
 .bar{position:relative}.cartdrawer{position:fixed;z-index:80;right:0;top:0;width:min(420px,100%);height:100dvh;background:#fff;box-shadow:-15px 0 40px rgba(35,25,18,.18);padding:26px;display:flex;flex-direction:column}.cartdrawer[hidden],.cartshade[hidden]{display:none}.cartshade{position:fixed;z-index:70;inset:0;background:rgba(35,25,18,.35)}.cartdrawerhead{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px}.cartdrawerhead h2{margin:0;font-size:1.7rem}.cartdrawerhead button{border:0;background:none;font-size:2rem;cursor:pointer;color:var(--fg)}.cartitems{overflow:auto;padding:12px 0;flex:1}.cartitem{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.cartitem img{width:72px;height:72px;object-fit:cover;background:var(--photo)}.cartiteminfo{display:flex;flex:1;flex-direction:column;gap:5px;font-size:.82rem}.cartiteminfo b{font-weight:600}.cartiteminfo>span{color:var(--muted)}.cartqty{display:flex;align-items:center;gap:12px;margin-top:auto}.cartqty button{width:24px;height:24px;border:1px solid var(--line);background:#fff;cursor:pointer}.cartempty{padding:45px 0;color:var(--fg);text-align:center;font-family:var(--font-display);font-size:1.15rem}.cartempty span{display:block;margin-top:8px;color:var(--muted);font-family:var(--font-body);font-size:.84rem}.cartdrawerfoot{border-top:1px solid var(--line);padding-top:18px}.cartdrawerfoot>div{display:flex;justify-content:space-between;margin-bottom:16px;color:var(--muted)}.cartdrawerfoot b{color:var(--fg)}.cartdrawerfoot .btn{width:100%}
 #bestgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.homepage-rail .card,#bestgrid .card{min-width:205px;flex:0 0 calc(20% - 13px);scroll-snap-align:start}@media (max-width:760px){.collectionmenu{position:absolute;left:0;transform:none;width:100%;grid-template-columns:1fr 1fr;padding:20px}.collectioncallout{grid-column:1/-1}.homepage-rail .card,#bestgrid .card{min-width:172px;flex-basis:46%}.collectiontrigger{font-size:.84rem}}
 </style>
+<style>
+.collectionsection{background:var(--bg)}.collectioncards{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.collectioncards .tile{min-height:300px;border-radius:2px;position:relative;overflow:hidden;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(30,18,10,.82)),var(--photo);border:0;color:#fff}.collectioncards .tile .shots{position:absolute;inset:0;z-index:0;display:block}.collectioncards .tile .shots img{width:100%;height:100%;object-fit:cover;opacity:.68;border:0;border-radius:0}.collectioncards .tile h3,.collectioncards .tile p,.collectioncards .tile .btn{position:relative;z-index:1}.collectioncards .tile h3{font-family:var(--font-display);font-size:1.65rem;margin:0 0 7px}.collectioncards .tile p{color:rgba(255,255,255,.82);font-size:.8rem;margin:0 0 14px}.collectioncards .tile .btn{align-self:flex-start;padding:9px 14px;font-size:.72rem;background:#fff;color:var(--fg);border-color:#fff}.editorialband{padding:80px 0;background:#efe5d7}.discoverband{padding:80px 0;background:#dce8d7}.discovergrid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.discovergrid h2{max-width:500px;font-size:clamp(2rem,4vw,3.8rem);margin:10px 0 14px}.discovergrid p{max-width:490px;color:var(--muted);line-height:1.7}.discoverimage{height:380px;background:linear-gradient(180deg,rgba(38,26,17,.05),rgba(38,26,17,.2)),url('img/hero2.jpg') center/cover;border-radius:2px}.railsection{background:var(--bg)}.productrail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.productrail .card{flex:0 0 calc(20% - 13px);min-width:205px;scroll-snap-align:start}.productrail .card .pic{aspect-ratio:1/1}.promos{display:none}.storyband{display:none}.benefitband{padding:68px 0;background:var(--bg)}
+@media (max-width:900px){.collectioncards{grid-template-columns:repeat(3,1fr)}.collectioncards .tile:nth-child(4),.collectioncards .tile:nth-child(5){display:none}}@media (max-width:760px){.collectioncards{grid-template-columns:repeat(2,1fr);gap:10px}.collectioncards .tile{min-height:245px}.collectioncards .tile:nth-child(4),.collectioncards .tile:nth-child(5){display:flex}.discovergrid{grid-template-columns:1fr;gap:24px}.discoverimage{height:260px}.productrail .card{flex-basis:45%;min-width:170px}}
+</style>
 
 <div class="ann"><div class="wrap">
   <span>Delivery across Australia, charges shown at checkout</span>
@@ -417,46 +421,41 @@ section{padding-block:64px}.sechead{margin-bottom:24px}.sechead h2{font-size:cla
     </div>
   </div>
 
-  <div class="trust"><div class="wrap"><ul>
-    <li><svg viewBox="0 0 32 32"><path d="M3 9h17v13H3z"/><path d="M20 13h6l3 4v5h-9"/><circle cx="9" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/></svg><div><b>Australia-wide delivery</b><span>Cost and time show at checkout.</span></div></li>
-    <li><svg viewBox="0 0 32 32"><path d="M4 14l12-9 12 9v13H4V14z"/><path d="M13 27v-8h6v8"/></svg><div><b>Visit the store</b><span>Shop 1, 12 Restwell St, Bankstown.</span></div></li>
-    <li><svg viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="18" rx="3"/><path d="M3 13h26M8 20h6"/></svg><div><b>Secure card payments</b><span>We accept credit cards.</span></div></li>
-    <li><svg viewBox="0 0 32 32"><path d="M4 11l12-6 12 6-12 6-12-6z"/><path d="M4 17l12 6 12-6M4 23l12 6 12-6"/></svg><div><b>Retail and wholesale</b><span>Bulk buyers can send an enquiry.</span></div></li>
-  </ul></div></div>
-
-  <section style="padding-bottom:0">
+  <section class="collectionsection" style="padding-bottom:0">
     <div class="wrap">
       <div class="sechead">
         <div><h2>Shop Our Collections</h2><p>Discover African pantry staples, style and beauty essentials in one place.</p></div>
         <a class="all" href="#shop" data-route="shop">View all products &rarr;</a>
       </div>
-      <div class="glassbed"><div class="tiles" id="tiles"></div></div>
+      <div class="collectioncards" id="tiles"></div>
     </div>
   </section>
 
-  <section class="storyband">
+  <section class="editorialband">
     <div class="wrap storygrid">
       <div class="storycopy">
-        <span class="eyebrow">A taste of home, wherever you are</span>
-        <h2>Discover the flavours and culture of Africa.</h2>
-        <p>From everyday pantry favourites to fashion and beauty essentials, No. 1 African Choice brings trusted products together for homes across Australia.</p>
-        <a class="btn" href="#about" data-route="about">Our story <span aria-hidden="true">&rarr;</span></a>
+        <span class="eyebrow">No. 1 African Choice</span>
+        <h2>Bring the taste of home to your table.</h2>
+        <p>Explore carefully selected African groceries, ingredients and everyday essentials, available in store and delivered across Australia.</p>
+        <a class="btn" href="#shop" data-route="shop">Explore the shelves <span aria-hidden="true">&rarr;</span></a>
       </div>
-      <div class="storynote"><span>Curated with care</span><b>Food, fashion<br>and beauty.</b><small>For every day and every occasion.</small></div>
+      <div class="storynote"><span>From our store in Bankstown</span><b>Good food.<br>Good people.</b><small>Authentic products for everyday cooking.</small></div>
     </div>
   </section>
 
   <section style="padding-top:48px">
     <div class="wrap">
       <div class="sechead">
-        <div><h2>Featured Collections</h2><p>Popular picks from our food, fashion and beauty shelves.</p></div>
+        <div><h2>Popular shelves</h2><p>Discover favourites selected from our store.</p></div>
         <a class="all" href="#catalogue" data-dept="All">View all products &rarr;</a>
       </div>
-      <div class="grid" id="bestgrid"></div>
+      <div class="productrail" id="bestgrid"></div>
     </div>
   </section>
 
-  <div class="promos"><div class="wrap"><div class="row3" id="promos"></div></div></div>
+  <section class="discoverband"><div class="wrap discovergrid"><div><span class="eyebrow">Discover African flavours</span><h2>Everything you need to make something special.</h2><p>Stock your pantry with spices, grains, sauces and ingredients that turn everyday meals into memories.</p><a class="btn" href="#catalogue" data-dept="Food">Shop food <span aria-hidden="true">&rarr;</span></a></div><div class="discoverimage"></div></div></section>
+
+  <section class="railsection"><div class="wrap"><div class="sechead"><div><h2>Food, fashion and beauty</h2><p>More from No. 1 African Choice.</p></div><a class="all" href="#shop" data-route="shop">View all &rarr;</a></div><div class="productrail" id="rail2"></div></div></section>
 
   <section class="benefitband">
     <div class="wrap">
@@ -769,9 +768,11 @@ document.getElementById('flogo').src = document.querySelector('.logo').src;
 /* featured collections: 4 picks */
 (function(){
   var F=featOf('Food'), Fa=featOf('Fashion'), B=featOf('Beauty');
-  var pick = [F[0],Fa[0],B[0],F[2]].filter(Boolean);
+  var pick = [F[0],F[1],F[2],Fa[0],B[0]].filter(Boolean);
   var g = document.getElementById('bestgrid');
   pick.forEach(function(p){ g.appendChild(card(p,true,'Popular')); });
+  var more=[F[3],F[4],Fa[1],B[1],B[2]].filter(Boolean), r=document.getElementById('rail2');
+  more.forEach(function(p){ r.appendChild(card(p,true)); });
 })();
 
 /* promo banners */
@@ -783,6 +784,7 @@ document.getElementById('flogo').src = document.querySelector('.logo').src;
     {c:'c', e:'Hair and body', t:'Glow naturally', p:'Hair care and body cream you can count on.', d:'Beauty', img:B[3]}
   ];
   var box = document.getElementById('promos');
+  if(!box) return;
   items.forEach(function(x){
     var d = el('div','promo '+x.c);
     d.appendChild(el('span','eyebrow',x.e)); d.appendChild(el('h3',null,x.t)); d.appendChild(el('p',null,x.p));

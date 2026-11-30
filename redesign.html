@@ -330,6 +330,16 @@ section{padding-block:72px}.sechead{margin-bottom:28px}.sechead h2{font-size:cla
 .pagehead{background:var(--fg);color:#fff;border-bottom:0;text-align:left;padding-block:64px 58px}.pagehead p,.crumb{color:#d8d4cc}.pagehead h1{font-size:clamp(3rem,7vw,6rem);line-height:.9}.visithead{text-align:left;background:var(--bg)}.visithead h2{font-size:clamp(2.4rem,5vw,4rem)}.mapwrap{border:0}footer{background:var(--fg);color:#fff}footer a,footer p,footer address{color:#d8d4cc}.copyright{border-color:#444;color:#aaa}
 @media (max-width:760px){.ann .wrap{justify-content:center}.hero h1{font-size:clamp(3rem,15vw,5rem)}.trust ul{border-top:1px solid #444}.tile{min-height:240px}.pagehead h1{font-size:clamp(3rem,15vw,5rem)}}
 </style>
+
+<style>
+.storyband{padding:72px 0;background:var(--ink);color:#fff}
+.storygrid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.storycopy{max-width:620px}.storycopy h2{max-width:560px;color:#fff;margin:10px 0 16px}.storycopy p{max-width:560px;color:rgba(255,255,255,.72);font-size:1.05rem;line-height:1.75}
+.storycopy .eyebrow{color:#d2a15b}.storynote{min-height:250px;padding:38px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.22);background:linear-gradient(145deg,rgba(206,161,94,.22),rgba(255,255,255,.04));border-radius:4px}.storynote span,.storynote small{color:rgba(255,255,255,.68);text-transform:uppercase;letter-spacing:.13em;font-size:.68rem}.storynote b{font-family:Georgia,serif;font-size:clamp(2rem,4vw,3.5rem);line-height:.98;font-weight:400;color:#fff}
+.benefitband{padding:72px 0 80px;background:#f7f3eb}.benefits{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.benefits article{padding:28px 28px 30px 0;border-right:1px solid var(--line)}.benefits article+article{padding-left:28px}.benefits article:last-child{border-right:0}.benefits span{color:#a06b2e;font-family:Georgia,serif;font-size:1.5rem}.benefits h3{margin:18px 0 8px;font-size:1.1rem}.benefits p{margin:0;color:var(--muted);line-height:1.65}
+.reviewband{padding:72px 0;background:#e6efe4}.reviewgrid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}.reviewgrid h2{max-width:450px;margin-top:10px}.reviewgrid blockquote{margin:0;padding-left:28px;border-left:2px solid #a06b2e;font-family:Georgia,serif;font-size:clamp(1.35rem,2.3vw,2rem);line-height:1.35;color:var(--ink)}.reviewgrid cite{display:block;margin-top:20px;font-family:inherit;font-size:.78rem;font-style:normal;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:760px){.storygrid,.reviewgrid{grid-template-columns:1fr;gap:30px}.storyband,.benefitband,.reviewband{padding:52px 0}.storynote{min-height:210px}.benefits{grid-template-columns:1fr}.benefits article,.benefits article+article{padding:24px 0;border-right:0;border-bottom:1px solid var(--line)}.benefits article:last-child{border-bottom:0}}
+</style>
 <style>
 /* foodsofnations-inspired specialty grocer direction */
 :root{--bg:#fbf9f4;--tint:#f2ede4;--surface:#fff;--fg:#29241f;--muted:#756d63;--line:#e5ddd2;--brand:#6f1d2a;--brand-fg:#fff;--cta:#6f1d2a;--cta-fg:#fff;--price:#6f1d2a;--photo:#f7f3ed}
@@ -408,15 +418,25 @@ section{padding-block:64px}.sechead{margin-bottom:24px}.sechead h2{font-size:cla
   <section style="padding-bottom:0">
     <div class="wrap">
       <div class="sechead">
-        <div><h2>Shop by Category</h2><p>Everything you love for a more beautiful life, in one place.</p></div>
+        <div><h2>Shop Our Collections</h2><p>Discover African pantry staples, style and beauty essentials in one place.</p></div>
         <a class="all" href="#shop" data-route="shop">View all products &rarr;</a>
       </div>
       <div class="glassbed"><div class="tiles" id="tiles"></div></div>
     </div>
   </section>
 
-  
-  
+  <section class="storyband">
+    <div class="wrap storygrid">
+      <div class="storycopy">
+        <span class="eyebrow">A taste of home, wherever you are</span>
+        <h2>Discover the flavours and culture of Africa.</h2>
+        <p>From everyday pantry favourites to fashion and beauty essentials, No. 1 African Choice brings trusted products together for homes across Australia.</p>
+        <a class="btn" href="#about" data-route="about">Our story <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="storynote"><span>Curated with care</span><b>Food, fashion<br>and beauty.</b><small>For every day and every occasion.</small></div>
+    </div>
+  </section>
+
   <section style="padding-top:48px">
     <div class="wrap">
       <div class="sechead">
@@ -428,6 +448,24 @@ section{padding-block:64px}.sechead{margin-bottom:24px}.sechead h2{font-size:cla
   </section>
 
   <div class="promos"><div class="wrap"><div class="row3" id="promos"></div></div></div>
+
+  <section class="benefitband">
+    <div class="wrap">
+      <div class="sechead"><div><h2>Why choose No. 1 African Choice?</h2><p>Good products, thoughtful service and a connection to home.</p></div></div>
+      <div class="benefits">
+        <article><span>01</span><h3>Authentic selection</h3><p>Find familiar ingredients and favourites sourced for African households.</p></article>
+        <article><span>02</span><h3>One trusted store</h3><p>Shop food, fashion and beauty essentials together, online or in Bankstown.</p></article>
+        <article><span>03</span><h3>Here to help</h3><p>Our team is ready to help you find the right product for your home or business.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviewband">
+    <div class="wrap reviewgrid">
+      <div><span class="eyebrow">From our customers</span><h2>Made for the people who call Africa home.</h2></div>
+      <blockquote>“A great place to find the products we grew up with, with friendly service every time.”<cite>— No. 1 African Choice customer</cite></blockquote>
+    </div>
+  </section>
 
 </div>
 

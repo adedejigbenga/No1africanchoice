@@ -96,6 +96,12 @@ const wanted = [/glucose/i, /olekoko/i, /plantain/i, /peanut butter/i, /margarin
   fs.copyFileSync(path.join(dir, 'logo.jpg'), path.join(imgDir, 'logo.jpg'));
   fs.copyFileSync(path.join(dir, 'hero.jpg'), path.join(imgDir, 'hero1.jpg'));
   fs.copyFileSync(path.join(dir, 'hero2.jpg'), path.join(imgDir, 'hero2.jpg'));
+  if (fs.existsSync(path.join(dir, 'hero3.jpg'))) {
+    fs.copyFileSync(path.join(dir, 'hero3.jpg'), path.join(imgDir, 'hero3.jpg'));
+    const distImgDir = path.join(dir, '..', 'dist', 'img');
+    fs.mkdirSync(distImgDir, { recursive: true });
+    fs.copyFileSync(path.join(dir, 'hero3.jpg'), path.join(distImgDir, 'hero3.jpg'));
+  }
 
   const data = products.filter(p => p.t).map(p => {
     const o = { id: p.id, n: p.n, d: p.d, s: p.s, p: p.p, t: p.t };

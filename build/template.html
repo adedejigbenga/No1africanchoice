@@ -437,16 +437,6 @@ body{background:#080808;color:#f2eee7;letter-spacing:.005em}.wrap{max-width:1240
     </div>
   </div>
 
-  <section class="collectionsection" style="padding-bottom:0">
-    <div class="wrap">
-      <div class="sechead">
-        <div><h2>Shop Our Collections</h2><p>Discover African pantry staples, style and beauty essentials in one place.</p></div>
-        <a class="all" href="#shop" data-route="shop">View all products &rarr;</a>
-      </div>
-      <div class="collectioncards" id="tiles"></div>
-    </div>
-  </section>
-
   <section class="editorialband">
     <div class="wrap storygrid">
       <div class="storycopy">
@@ -769,6 +759,7 @@ document.getElementById('flogo').src = document.querySelector('.logo').src;
 (function(){
   var copy = {Food:'Fufu, rice, dried fish, seasonings and drinks.', Fashion:'Tailored menswear for every occasion.', Beauty:'Hair care, body cream and glow.'};
   var box = document.getElementById('tiles');
+  if(!box) return;
   DEPTS.forEach(function(d){
     var t = el('div','tile '+d.toLowerCase());
     t.appendChild(el('h3',null,d)); t.appendChild(el('p',null,copy[d]));

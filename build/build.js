@@ -104,7 +104,10 @@ const wanted = [/glucose/i, /olekoko/i, /plantain/i, /peanut butter/i, /margarin
   });
   const tpl = fs.readFileSync(path.join(dir, 'template.html'), 'utf8');
   const json = JSON.stringify(data).replace(/</g, '\\u003c');
-  fs.writeFileSync(path.join(dir, '..', 'redesign.html'), tpl.replace(/__LOGO__/g, 'img/logo.jpg').replace(/__HERO2__/g, 'img/hero2.jpg').replace(/__HERO__/g, 'img/hero1.jpg').replace('/*__DATA__*/[]', json));
+  const page = tpl.replace(/__LOGO__/g, 'img/logo.jpg').replace(/__HERO2__/g, 'img/hero2.jpg').replace(/__HERO__/g, 'img/hero1.jpg').replace('/*__DATA__*/[]', json);
+  fs.writeFileSync(path.join(dir, '..', 'redesign.html'), page);
+  fs.mkdirSync(path.join(dir, '..', 'dist'), { recursive: true });
+  fs.writeFileSync(path.join(dir, '..', 'dist', 'index.html'), page);
   const kb = Math.round(fs.statSync(path.join(dir, '..', 'redesign.html')).size / 1024);
   console.log('products', data.length, 'of', products.length, 'featured', featured.length, 'page KB', kb, 'image files', fs.readdirSync(imgDir).length);
 })();
